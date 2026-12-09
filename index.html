@@ -1,86 +1,280 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Новая помощь бизнесу — Пермский край</title><style>
-:root{--p:#00B8B0;--pl:#E6F9F8;--d:#111827;--m:#6B7280;--b:#E5E7EB}*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#F3F4F6;color:var(--d);font-size:14px;padding-bottom:84px}.app{max-width:520px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 25px rgba(0,0,0,.05)}
-.cover{height:145px;background:linear-gradient(135deg,#0F172A 0%,#008F88 65%,#00C7BE 100%);position:relative;padding:14px;display:flex;justify-content:space-between;align-items:flex-start}
-.badge{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);color:#fff;font-size:11px;font-weight:700;padding:5px 10px 5px 7px;border-radius:99px;letter-spacing:.03em;display:inline-flex;align-items:center;gap:7px}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>Новая помощь бизнесу — Пермский край</title>
+<style>
+:root{--p:#00B8B0;--pd:#008F88;--pl:#E6F9F8;--d:#111827;--m:#6B7280;--b:#E5E7EB}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#EEF2F6;color:var(--d);font-size:14px;padding-bottom:92px}
+.app{max-width:520px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 8px 32px rgba(15,23,42,.07);overflow-x:hidden}
+@media(min-width:768px){
+  body{padding:24px 16px 104px}
+  .app{max-width:960px;min-height:auto;border-radius:24px;overflow:hidden;border:1px solid #E2E8F0}
+}
+
+.cover{height:165px;background:linear-gradient(135deg,#0F172A 0%,#008F88 65%,#00C7BE 100%);position:relative;display:flex;justify-content:space-between;align-items:flex-start}
+.slides-wrap{position:absolute;inset:0;overflow:hidden;z-index:1}
+.slides-track{display:flex;height:100%;transition:transform .75s cubic-bezier(.4,0,.2,1);will-change:transform}
+.slide{min-width:100%;height:100%;background-size:cover;background-position:center;position:relative}
+.slide::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.52) 0%,rgba(15,23,42,.12) 55%,rgba(15,23,42,.45) 100%)}
+.cover-top{position:relative;z-index:2;width:100%;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.badge{background:rgba(15,23,42,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:11px;font-weight:700;padding:5px 11px 5px 7px;border-radius:99px;letter-spacing:.03em;display:inline-flex;align-items:center;gap:7px}
 .nl-logo{width:20px;height:20px;border-radius:50%;background:#00C7BE;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.ava{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#00C7BE,#008F88);color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;border:4px solid #fff;position:absolute;bottom:-36px;left:16px;box-shadow:0 6px 16px rgba(0,0,0,.12)}
-.head{padding:44px 16px 14px}.head h1{font-size:21px;font-weight:800;display:flex;align-items:center;gap:6px}.loc{color:var(--m);font-size:13px;margin-top:3px}
-.sec{padding:4px 16px 12px}.sec-t{font-size:18px;font-weight:800;margin-bottom:10px}
-.srch{position:relative;margin-bottom:12px}.srch input{width:100%;padding:10px 12px 10px 36px;border:1.5px solid var(--b);border-radius:12px;font-size:16px;outline:none;background:#F9FAFB}
-.srch input:focus{border-color:var(--p);background:#fff}.srch svg{position:absolute;left:11px;top:12px;width:17px;height:17px;stroke:var(--m);fill:none;stroke-width:2}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-.tab{padding:8px 14px;border-radius:10px;background:#F3F4F6;color:var(--d);font-weight:600;font-size:13px;white-space:nowrap;cursor:pointer}
+.dots{position:absolute;right:16px;bottom:12px;z-index:3;display:flex;gap:6px}
+.dot{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.45);border:none;cursor:pointer;transition:.3s;padding:0}
+.dot.act{width:20px;background:#fff}
+.ava{width:80px;height:80px;border-radius:50%;background:#fff;border:4px solid #fff;position:absolute;bottom:-40px;left:16px;z-index:4;box-shadow:0 6px 18px rgba(15,23,42,.14);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ava img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:768px){
+  .cover{height:245px}
+  .cover-top{padding:20px 28px}
+  .badge{font-size:12px;padding:6px 14px 6px 8px}
+  .ava{width:104px;height:104px;bottom:-50px;left:28px;border-width:5px}
+  .dots{right:28px;bottom:16px}
+}
+.head{padding:48px 16px 14px}
+.head h1{font-size:21px;font-weight:800;display:flex;align-items:center;gap:6px;line-height:1.2}
+.loc{color:var(--m);font-size:13px;margin-top:4px}
+.sec{padding:4px 16px 12px}
+.sec-t{font-size:18px;font-weight:800;margin-bottom:10px}
+.srch{position:relative;margin-bottom:12px}
+.srch input{width:100%;padding:11px 14px 11px 38px;border:1.5px solid var(--b);border-radius:12px;font-size:15px;outline:none;background:#F9FAFB;transition:.2s}
+.srch input:focus{border-color:var(--p);background:#fff;box-shadow:0 0 0 3px rgba(0,184,176,.12)}
+.srch svg{position:absolute;left:12px;top:13px;width:17px;height:17px;stroke:var(--m);fill:none;stroke-width:2}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:8px 14px;border-radius:10px;background:#F3F4F6;color:var(--d);font-weight:600;font-size:13px;white-space:nowrap;cursor:pointer;transition:.15s;user-select:none}
+.tab:hover{background:#E5E7EB}
 .tab.act{background:var(--p);color:#fff}
-.promo{margin:10px 16px;background:var(--pl);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer}
-.promo-ic{width:34px;height:34px;border-radius:10px;background:#fff;color:var(--p);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.grp-t{font-size:17px;font-weight:800;padding:14px 16px 6px}
-.item{padding:14px 16px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
-.item b{display:block;font-size:14.5px;line-height:1.3;margin-bottom:4px}.item span{display:block;font-size:12.5px;color:var(--m);line-height:1.35}
-.item .pr{font-weight:700;font-size:13.5px;color:var(--p);margin-top:6px}
+.promo{margin:10px 16px;background:var(--pl);border:1px solid #CCFBF1;border-radius:14px;padding:13px 15px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:.2s}
+.promo:hover{background:#D5F7F5;transform:translateY(-1px)}
+.promo-ic{width:36px;height:36px;border-radius:10px;background:#fff;color:var(--p);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 6px rgba(0,184,176,.12)}
+.grp-t{font-size:17px;font-weight:800;padding:16px 16px 8px}
+.grp-grid{display:block}
+.item{padding:14px 16px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;transition:.15s}
+.item:hover{background:#F9FAFB}
+.item b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:4px}
+.item span{display:block;font-size:12.5px;color:var(--m);line-height:1.4}
+.item .pr{font-weight:700;font-size:13px;color:var(--p);margin-top:6px}
 .chk{width:22px;height:22px;border:2px solid #D1D5DB;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:.15s}
-.item.sel .chk{background:var(--p);border-color:var(--p)}.chk svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:3;display:none}.item.sel .chk svg{display:block}
-.bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#fff;border-top:1px solid var(--b);padding:12px 16px;display:none;justify-content:space-between;align-items:center;box-shadow:0 -6px 20px rgba(0,0,0,.06)}
-.btn{background:var(--p);color:#fff;border:none;padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer}
+.item.sel .chk{background:var(--p);border-color:var(--p)}
+.chk svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:3;display:none}
+.item.sel .chk svg{display:block}
+@media(min-width:768px){
+  .head{padding:18px 28px 18px 148px}
+  .head h1{font-size:26px}
+  .loc{font-size:14px}
+  .sec{padding:8px 28px 14px}
+  .tabs{flex-wrap:wrap;overflow-x:visible}
+  .promo{margin:12px 28px;padding:15px 18px}
+  .grp-t{padding:18px 28px 10px;font-size:19px}
+  .grp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 28px 8px}
+  .item{border:1.5px solid var(--b);border-radius:14px;padding:16px;align-items:flex-start}
+  .item.sel{border-color:var(--p);background:#F4FCFC}
+}
+.bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--b);padding:12px 16px;display:none;justify-content:space-between;align-items:center;box-shadow:0 -6px 24px rgba(15,23,42,.08);z-index:15}
+.btn{background:var(--p);color:#fff;border:none;padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--pd)}
 .btn:disabled{opacity:.6;cursor:not-allowed}
-.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:20;align-items:flex-end;justify-content:center}
-.box{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px;max-height:90vh;overflow-y:auto}
-label{display:block;font-size:12px;font-weight:600;margin:10px 0 4px}input.f,select.f,textarea.f{width:100%;padding:10px 12px;border:1.5px solid var(--b);border-radius:11px;font-size:16px;outline:none}
-.gps-row{display:flex;gap:8px;align-items:center}.gps-btn{background:var(--pl);color:#008F88;border:1.5px solid #99F6E4;padding:10px 12px;border-radius:11px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
-.ok-box{display:none;text-align:center;padding:18px 8px 8px}.ok-ic{width:64px;height:64px;border-radius:50%;background:var(--pl);color:var(--p);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);z-index:25;align-items:flex-end;justify-content:center}
+.box{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:22px 20px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+label{display:block;font-size:12px;font-weight:600;margin:11px 0 4px;color:#374151}
+input.f,select.f,textarea.f{width:100%;padding:10px 12px;border:1.5px solid var(--b);border-radius:11px;font-size:15px;outline:none;background:#fff;transition:.15s}
+input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(0,184,176,.12)}
+.gps-row{display:flex;gap:8px;align-items:center}
+.gps-btn{background:var(--pl);color:var(--pd);border:1.5px solid #99F6E4;padding:10px 13px;border-radius:11px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.gps-btn:hover{background:#CCFBF1}
+.ok-box{display:none;text-align:center;padding:18px 8px 8px}
+.ok-ic{width:64px;height:64px;border-radius:50%;background:var(--pl);color:var(--p);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
 .ok-num{display:inline-block;background:#F3F4F6;color:var(--d);font-weight:800;font-size:15px;padding:6px 14px;border-radius:10px;margin:10px 0 16px;letter-spacing:.04em}
-</style></head><body><div class="app">
-<div class="cover"><span class="badge"><span class="nl-logo"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V5l7 7 7-7v14"/></svg></span>НОВЫЕ ЛЮДИ • ПРИЕМНАЯ ГД РФ</span><div class="ava">НПБ</div></div>
-<div class="head"><h1>Новая помощь бизнесу</h1><div class="loc">Пермский край • Юридическая поддержка предпринимателей</div></div>
-<div class="sec"><div class="sec-t">Выбрать направление</div>
-<div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg><input id="q" placeholder="Найти вопрос или проблему..." oninput="render()"></div>
-<div class="tabs" id="tabs"></div></div>
-<div class="promo" onclick="openForm('Экспресс-разбор ситуации с юристом')"><div class="promo-ic"><svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.5"><path d="M12 5v14M5 12h14"/></svg></div><div style="flex:1;font-size:13px;font-weight:600">Бесплатная консультация юриста приемной по срочным вопросам</div><svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:var(--m);fill:none;stroke-width:2"><path d="M9 18l6-6-6-6"/></svg></div>
-<div id="list"></div></div>
+.empty{text-align:center;padding:36px 16px;color:var(--m);font-size:14px}
+@media(min-width:768px){
+  .bar{max-width:960px;bottom:16px;border-radius:18px;border:1px solid #E2E8F0;padding:14px 28px}
+  .modal{align-items:center;padding:20px}
+  .box{border-radius:22px;padding:28px}
+}
+</style>
+</head>
+<body>
+<div class="app">
 
-<div class="bar" id="bar"><div><div style="font-size:12px;color:var(--m)">Выбрано вопросов: <b id="cnt" style="color:var(--d)">0</b></div><b style="color:var(--p)">Бесплатно (Прикамье)</b></div><button class="btn" onclick="openForm()">Продолжить</button></div>
+<div class="cover">
+  <div class="slides-wrap">
+    <div class="slides-track" id="bTrack"></div>
+  </div>
+  <div class="cover-top">
+    
+  </div>
+  <div class="dots" id="bDots"></div>
+  <div class="ava"><img src="https://avatars.mds.yandex.net/get-altay/20656027/2a000001a25bbf6b53df62262d3d8be08a99/M" alt="Новые люди"></div>
+</div>
 
-<div class="modal" id="mod"><div class="box"><div id="fbox"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3>Оформление заявки</h3><button onclick="mod.style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer">×</button></div>
-<div id="chosen" style="font-size:12.5px;color:#008F88;background:var(--pl);padding:8px 11px;border-radius:10px;margin-bottom:8px"></div>
-<label>Город / округ Пермского края *</label><div class="gps-row"><select class="f" id="city"><option>г. Пермь</option><option>г. Березники</option><option>г. Соликамск</option><option>г. Чайковский</option><option>г. Кунгур</option><option>г. Лысьва</option><option>Другой округ края</option></select><button type="button" class="gps-btn" id="rb" onclick="getDist()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><span>По GPS</span></button></div>
-<label>Ваше имя *</label><input class="f" id="nm" placeholder="Иван Петров"><label>Телефон / Telegram *</label><input class="f" id="tel" placeholder="+7 (900) 000-00-00">
-<label>Кратко опишите ситуацию</label><textarea class="f" id="desc" style="height:68px" placeholder="Детали вопроса..."></textarea>
-<label style="display:flex;gap:8px;font-weight:400;color:var(--m);margin:10px 0"><input type="checkbox" id="ok" checked style="width:16px">Согласен на обработку ПДн (152-ФЗ)</label>
-<button class="btn" id="sbtn" style="width:100%" onclick="send()">Отправить заявку юристу</button></div>
-<div class="ok-box" id="okbox"><div class="ok-ic"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h3 style="font-size:19px;font-weight:800">Обращение отправлено</h3><div class="ok-num" id="oknum">PRM-0000</div><p style="font-size:13.5px;color:var(--m);line-height:1.45;margin-bottom:18px">Ваша заявка передана в приемную. Юрист свяжется с вами в ближайшее время.</p><button class="btn" style="width:100%" onclick="location.reload()">Готово</button></div></div></div>
+<div class="head">
+  <h1>Новая помощь бизнесу</h1>
+  <div class="loc">Пермский край • Юридическая поддержка предпринимателей</div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">Выбрать направление</div>
+  <div class="srch">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input id="q" placeholder="Найти вопрос или проблему..." oninput="render()">
+  </div>
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<div class="promo" onclick="openForm('Экспресс-разбор ситуации с юристом')">
+  <div class="promo-ic"><svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+  <div style="flex:1;font-size:13.5px;font-weight:600">Бесплатная консультация юриста приемной по срочным вопросам</div>
+  <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:var(--m);fill:none;stroke-width:2"><path d="M9 18l6-6-6-6"/></svg>
+</div>
+
+<div id="list"></div>
+</div>
+
+<div class="bar" id="bar">
+  <div>
+    <div style="font-size:12px;color:var(--m)">Выбрано вопросов: <b id="cnt" style="color:var(--d)">0</b></div>
+    <b style="color:var(--p)">Бесплатно (Прикамье)</b>
+  </div>
+  <button class="btn" onclick="openForm()">Продолжить</button>
+</div>
+
+<div class="modal" id="mod" onclick="if(event.target===this)this.style.display='none'">
+  <div class="box">
+    <div id="fbox">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 style="font-size:19px;font-weight:800">Оформление заявки</h3>
+        <button onclick="mod.style.display='none'" style="background:none;border:none;font-size:24px;line-height:1;cursor:pointer;color:var(--m)">×</button>
+      </div>
+      <div id="chosen" style="font-size:12.5px;color:var(--pd);background:var(--pl);padding:9px 12px;border-radius:10px;margin-bottom:8px;line-height:1.4"></div>
+      <label>Город / округ Пермского края *</label>
+      <div class="gps-row">
+        <select class="f" id="city">
+          <option>г. Пермь</option>
+          <option>г. Березники</option>
+          <option>г. Соликамск</option>
+          <option>г. Чайковский</option>
+          <option>г. Кунгур</option>
+          <option>г. Лысьва</option>
+          <option>Другой округ края</option>
+        </select>
+        <button type="button" class="gps-btn" id="rb" onclick="getDist()">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+          <span>По GPS</span>
+        </button>
+      </div>
+      <label>Ваше имя *</label>
+      <input class="f" id="nm" placeholder="Иван Петров">
+      <label>Телефон / Telegram *</label>
+      <input class="f" id="tel" placeholder="+7 (900) 000-00-00">
+      <label>Кратко опишите ситуацию</label>
+      <textarea class="f" id="desc" style="height:72px;resize:vertical" placeholder="Детали вопроса..."></textarea>
+      <label style="display:flex;align-items:center;gap:8px;font-weight:400;color:var(--m);margin:12px 0;cursor:pointer">
+        <input type="checkbox" id="ok" checked style="width:16px;height:16px;accent-color:var(--p)">
+        <span>Согласен на обработку ПДн (152-ФЗ)</span>
+      </label>
+      <button class="btn" id="sbtn" style="width:100%" onclick="send()">Отправить заявку юристу</button>
+    </div>
+    <div class="ok-box" id="okbox">
+      <div class="ok-ic"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h3 style="font-size:19px;font-weight:800">Обращение отправлено</h3>
+      <div class="ok-num" id="oknum">PRM-0000</div>
+      <p style="font-size:13.5px;color:var(--m);line-height:1.45;margin-bottom:18px">Ваша заявка передана в приемную. Юрист свяжется с вами в ближайшее время.</p>
+      <button class="btn" style="width:100%" onclick="location.reload()">Готово</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbz8KoxJKEodaS64pKR8ELDx77J-zXXqMwq5Ygg992I4ST4dn4wDjKfTWssxWv_sgRox/exec';
+
+// ВСТАВЬ СЮДА СВОИ ПРЯМЫЕ ССЫЛКИ НА ФОТО ДЛЯ БАННЕРА (через запятую в кавычках):
+const BANNERS=[
+  'https://avatars.mds.yandex.net/i?id=84db3aa7648c4be1a75909272ab4d824f357320f-7612999-images-thumbs&n=13',
+  'https://avatars.mds.yandex.net/i?id=af680f3b73fa2fcbba8024ec92669dcd990e6358-8318113-images-thumbs&n=13',
+  'https://avatars.mds.yandex.net/i?id=dd69f751aa877a95680ff3fe4a804380568453b4-9182046-images-thumbs&n=13'
+];
+
+let bIdx=0,bTimer;
+function initBanner(){
+  if(!BANNERS.length)return;
+  bTrack.innerHTML=BANNERS.map(u=>`<div class="slide" style="background-image:url('${u}')"></div>`).join('');
+  if(BANNERS.length>1){
+    bDots.innerHTML=BANNERS.map((_,i)=>`<button type="button" class="dot ${i===0?'act':''}" aria-label="Слайд ${i+1}" onclick="goBanner(${i})"></button>`).join('');
+    startBannerTimer();
+  }
+}
+function goBanner(i){
+  bIdx=(i+BANNERS.length)%BANNERS.length;
+  bTrack.style.transform=`translateX(-${bIdx*100}%)`;
+  document.querySelectorAll('.dot').forEach((d,idx)=>d.classList.toggle('act',idx===bIdx));
+  startBannerTimer();
+}
+function startBannerTimer(){
+  clearInterval(bTimer);
+  if(BANNERS.length>1)bTimer=setInterval(()=>goBanner(bIdx+1),10000);
+}
+initBanner();
+
 const data=[
-{c:'Налоги и проверки',t:'Оспаривание штрафов и предписаний КНД',d:'Разбор актов проверок, подготовка возражений и жалоб'},
-{c:'Налоги и проверки',t:'Споры с ФНС и блокировка операций',d:'Помощь при доначислениях и требованиях налоговой'},
-{c:'Маркетплейсы',t:'Необоснованные штрафы Wildberries / Ozon',d:'Анализ удержаний, подготовка досудебных претензий'},
-{c:'Маркетплейсы',t:'Блокировка карточек и личного кабинета',d:'Юридическое сопровождение разблокировки аккаунта'},
-{c:'Банки и 115-ФЗ',t:'Блокировка расчетного счета по 115-ФЗ',d:'Сбор пояснений для комплаенса банка и ЦБ РФ'},
-{c:'Аренда и НТО',t:'Споры по муниципальной аренде и земле',d:'Снижение ставок, продление договоров в Пермском крае'},
-{c:'Аренда и НТО',t:'Защита нестационарных торговых объектов',d:'Вопросы размещения павильонов и киосков'},
-{c:'Господдержка',t:'Подбор субсидий, грантов и льгот края',d:'Консультация по региональным и федеральным мерам МСП'}
+  {c:'Налоги и проверки',t:'Оспаривание штрафов и предписаний КНД',d:'Разбор актов проверок, подготовка возражений и жалоб'},
+  {c:'Налоги и проверки',t:'Споры с ФНС и блокировка операций',d:'Помощь при доначислениях и требованиях налоговой'},
+  {c:'Маркетплейсы',t:'Необоснованные штрафы Wildberries / Ozon',d:'Анализ удержаний, подготовка досудебных претензий'},
+  {c:'Маркетплейсы',t:'Блокировка карточек и личного кабинета',d:'Юридическое сопровождение разблокировки аккаунта'},
+  {c:'Банки и 115-ФЗ',t:'Блокировка расчетного счета по 115-ФЗ',d:'Сбор пояснений для комплаенса банка и ЦБ РФ'},
+  {c:'Аренда и НТО',t:'Споры по муниципальной аренде и земле',d:'Снижение ставок, продление договоров в Пермском крае'},
+  {c:'Аренда и НТО',t:'Защита нестационарных торговых объектов',d:'Вопросы размещения павильонов и киосков'},
+  {c:'Господдержка',t:'Подбор субсидий, грантов и льгот края',d:'Консультация по региональным и федеральным мерам МСП'}
 ];
 let cur='Все',sel=new Set();
 const cats=['Все',...new Set(data.map(x=>x.c))];
 tabs.innerHTML=cats.map(c=>`<div class="tab ${c===cur?'act':''}" onclick="cur='${c}';render()">${c}</div>`).join('');
+
 function render(){
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('act',t.textContent===cur));
-  const v=q.value.toLowerCase(),f=data.filter(x=>(cur==='Все'||x.c===cur)&&(x.t.toLowerCase().includes(v)||x.d.toLowerCase().includes(v)));
+  const v=q.value.toLowerCase().trim();
+  const f=data.filter(x=>(cur==='Все'||x.c===cur)&&(x.t.toLowerCase().includes(v)||x.d.toLowerCase().includes(v)));
   const g=[...new Set(f.map(x=>x.c))];
-  list.innerHTML=g.map(gr=>`<div class="grp-t">${gr}</div>`+f.filter(x=>x.c===gr).map(x=>`<div class="item ${sel.has(x.t)?'sel':''}" onclick="tog('${x.t}')"><div><b>${x.t}</b><span>${x.d}</span><div class="pr">Бесплатно • Приемная ГД</div></div><div class="chk"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div></div>`).join('')).join('');
+  if(!g.length){
+    list.innerHTML='<div class="empty">По вашему запросу ничего не найдено. Попробуйте изменить фразу или нажмите на баннер консультации выше.</div>';
+    return;
+  }
+  list.innerHTML=g.map(gr=>`<div class="grp-t">${gr}</div><div class="grp-grid">`+f.filter(x=>x.c===gr).map(x=>`<div class="item ${sel.has(x.t)?'sel':''}" onclick="tog('${x.t}')"><div><b>${x.t}</b><span>${x.d}</span><div class="pr">Бесплатно • Приемная ГД</div></div><div class="chk"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div></div>`).join('')+'</div>').join('');
 }
-function tog(t){sel.has(t)?sel.delete(t):sel.add(t);cnt.textContent=sel.size;bar.style.display=sel.size?'flex':'none';render()}
-function openForm(extra){if(extra)sel.add(extra);chosen.textContent='Выбрано: '+[...sel].join(', ');fbox.style.display='block';okbox.style.display='none';mod.style.display='flex'}
-function setCityVal(val){let opt=[...city.options].find(o=>o.text.toLowerCase().includes(val.toLowerCase()));if(!opt){opt=new Option(val,val);city.add(opt)}city.value=opt.value}
+
+function tog(t){
+  sel.has(t)?sel.delete(t):sel.add(t);
+  cnt.textContent=sel.size;
+  bar.style.display=sel.size?'flex':'none';
+  render();
+}
+
+function openForm(extra){
+  if(extra)sel.add(extra);
+  chosen.textContent='Выбрано: '+[...sel].join(', ');
+  fbox.style.display='block';
+  okbox.style.display='none';
+  mod.style.display='flex';
+}
+
+function setCityVal(val){
+  let opt=[...city.options].find(o=>o.text.toLowerCase().includes(val.toLowerCase()));
+  if(!opt){opt=new Option(val,val);city.add(opt)}
+  city.value=opt.value;
+}
+
 function getDist(){
   const s=rb.querySelector('span');
-  if(!navigator.geolocation)return alert('Геолокация не поддерживается');
+  if(!navigator.geolocation)return alert('Геолокация не поддерживается вашим браузером');
   s.textContent='Поиск...';
   navigator.geolocation.getCurrentPosition(async p=>{
     const lat=p.coords.latitude,lon=p.coords.longitude;
     let dist='';
     try{
-      const r=await fetch('https://bigdatacloud.net');
+      const r=await fetch(`https://bigdatacloud.net{lat}&longitude=${lon}&localityLanguage=ru`);
       const d=await r.json();
       const adm=(d.localityInfo&&d.localityInfo.administrative)||[];
       const sub=adm.find(x=>/район|округ/i.test(x.name));
@@ -88,17 +282,21 @@ function getDist(){
     }catch(e){}
     if(!dist){
       try{
-        const r2=await fetch('https://komoot.io');
+        const r2=await fetch(`https://komoot.io{lat}&lon=${lon}&lang=ru`);
         const d2=await r2.json(),pr=(d2.features&&d2.features[0]&&d2.features[0].properties)||{};
         dist=pr.district||pr.county||pr.city||pr.town||'';
       }catch(e){}
     }
     setCityVal(dist||`GPS: ${lat.toFixed(4)}, ${lon.toFixed(4)}`);
     s.textContent='Готово';
-  },()=>{s.textContent='По GPS';alert('Разрешите доступ к геолокации в настройках браузера')},{enableHighAccuracy:false,timeout:10000,maximumAge:60000});
+  },()=>{
+    s.textContent='По GPS';
+    alert('Разрешите доступ к геолокации в настройках браузера');
+  },{enableHighAccuracy:false,timeout:10000,maximumAge:60000});
 }
+
 async function send(){
-  if(!nm.value.trim()||!tel.value.trim()||!ok.checked)return alert('Заполните имя, телефон и согласие');
+  if(!nm.value.trim()||!tel.value.trim()||!ok.checked)return alert('Заполните имя, телефон и согласие на обработку ПДн');
   sbtn.disabled=true;sbtn.textContent='Отправка...';
   const id='PRM-'+Math.floor(1000+Math.random()*9000);
   const payload=JSON.stringify({id,topics:[...sel].join(', '),city:city.value,name:nm.value.trim(),contact:tel.value.trim(),desc:desc.value.trim()});
@@ -107,7 +305,14 @@ async function send(){
     await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:fd});
     oknum.textContent='Номер заявки: '+id;
     fbox.style.display='none';okbox.style.display='block';
-  }catch(e){alert('Ошибка отправки: '+e.message);sbtn.disabled=false;sbtn.textContent='Отправить заявку юристу'}
+  }catch(e){
+    alert('Ошибка отправки: '+e.message);
+    sbtn.disabled=false;sbtn.textContent='Отправить заявку юристу';
+  }
 }
+
 render();
-</script></body></html>
+</script>
+</body>
+</html>
+
