@@ -1,914 +1,113 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>НОВАТОР</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
-<style>
-:root{
-  --bg:url('https://yandex.net');
-  --hero-banner:url('https://yandex.net');
-  /* СЮДА ВСТАВЛЯЙ ССЫЛКИ НА КАРТИНКИ ДЛЯ КАРТОЧЕК ИДЕЙ */
-  --cat-img-1:url('https://avatars.mds.yandex.net/get-altay/18791287/2a000001a274f6ab02a561c2bd41ba00f701/L');
-  --cat-img-2:url('https://avatars.mds.yandex.net/get-altay/20814141/2a000001a274f4b8593f49e6ddc8ba02dde2/L');
-  --cat-img-3:url('https://avatars.mds.yandex.net/get-altay/20692571/2a000001a274f4befea343f32ffef11aaad9/L');
-  --cat-img-4:url('https://avatars.mds.yandex.net/get-altay/22604145/2a000001a274f4a9ea86f04365f580b8c847/L');
-  --cat-img-5:url('https://avatars.mds.yandex.net/get-altay/22058774/2a000001a274f4a3521823e457fefc579dbc/L');
-  --cat-img-6:url('https://avatars.mds.yandex.net/get-altay/20947424/2a000001a274f4b1ffeffa3cea3668d62f7c/L');
-  /* СЮДА ВСТАВЛЯЙ ССЫЛКИ НА 3D-РОМБЫ ДЛЯ КАЖДОГО ПУНКТА ФОРМЫ (1-8) */
-  --step-img-1:url('https://avatars.mds.yandex.net/get-altay/21066541/2a000001a27efacc073688e9c0ed4e77197e/L');
-  --step-img-2:url('https://avatars.mds.yandex.net/get-altay/20287409/2a000001a27efbc3d57d0f6d2ce3364da70e/L');
-  --step-img-3:url('https://avatars.mds.yandex.net/get-altay/21980539/2a000001a27efcc32eceb17e1bafd1efa804/L');
-  --step-img-4:url('https://avatars.mds.yandex.net/get-altay/20493665/2a000001a27efde1206cfe70288189e7c01f/L');
-  --step-img-5:url('https://avatars.mds.yandex.net/get-altay/22014193/2a000001a27f100dad6e8a7f21ee575e7b9c/L');
-  --step-img-6:url('https://avatars.mds.yandex.net/get-altay/21980882/2a000001a27f12a2593e4c1301a15e0457e4/L');
-  --step-img-7:url('https://avatars.mds.yandex.net/get-altay/20706988/2a000001a27f146a85bf323653acb1ea0ed0/L');
-  --step-img-8:url('ССЫЛКА_НА_3D_ИКОНКУ_ПУНКТА_8_ОТПРАВКА');
-  /* СЮДА ВСТАВЬ ПРЯМЫЕ ССЫЛКИ НА КРУГЛЫЕ ЛОГОТИПЫ TELEGRAM И MAX */
-  --tg-logo:url('https://avatars.mds.yandex.net/i?id=dd9315fd67fa9f91cbe5216e9aa136c45ae8f817-12499725-images-thumbs&n=13');
-  --max-logo:url('https://avatars.mds.yandex.net/i?id=00b81cb3b95ffbe11d33064cca157b4d050772ce-5234731-images-thumbs&n=13');
-  --teal:#00E5C7;
-  --teal-d:#00B8A0;
-  --ice:#A5FFF6;
-  --mint-grad:linear-gradient(135deg,#8CFFF5 0%,#00E5C7 55%,#00B8A0 100%);
-  --glass:linear-gradient(155deg,rgba(255,255,255,.11) 0%,rgba(0,229,199,.04) 100%);
-  --glass-deep:linear-gradient(160deg,rgba(16,28,42,.76) 0%,rgba(8,15,24,.86) 100%);
-  --border:rgba(165,255,246,.2);
-  --border-hi:rgba(255,255,255,.42);
-  --txt:#F8FAFC;
-  --mut:#94A3B8;
-}
-*,*::before,*::after{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-  min-width:0;
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-  -webkit-tap-highlight-color:transparent;
-}
-html,body{
-  width:100%;
-  max-width:100%;
-  overflow-x:hidden;
-}
-body{
-  position:relative;
-  background:
-    radial-gradient(circle at 14% 8%, rgba(0,229,199,.28), transparent 42%),
-    radial-gradient(circle at 86% 18%, rgba(165,255,246,.16), transparent 38%),
-    radial-gradient(circle at 82% 88%, rgba(0,184,160,.2), transparent 45%),
-    linear-gradient(165deg,rgba(5,12,20,.88),rgba(8,16,26,.94)),
-    var(--bg) center/cover no-repeat fixed;
-  color:var(--txt);
-  min-height:100vh;
-  padding:12px 12px calc(88px + env(safe-area-inset-bottom));
-  transition:background .3s,color .3s;
-}
-.app-shell{
-  position:relative;
-  z-index:1;
-  width:100%;
-  max-width:1100px;
-  margin:0 auto;
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-}
-.top-pill{
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:10px 14px;
-  border-radius:20px;
-  background:var(--glass-deep);
-  backdrop-filter:blur(26px) saturate(180%);
-  -webkit-backdrop-filter:blur(26px) saturate(180%);
-  border:1px solid var(--border);
-  border-top-color:var(--border-hi);
-  box-shadow:0 12px 30px rgba(0,0,0,.55),0 0 22px rgba(0,229,199,.15),inset 0 1px 0 rgba(255,255,255,.32);
-  overflow:hidden;
-}
-.nl-mini{width:114px;height:auto;display:block;flex-shrink:0;filter:drop-shadow(0 4px 12px rgba(0,229,199,.25))}
-.nl-mini .nl-txt{fill:#FFFFFF;transition:fill .25s}
-.nl-mini .nl-ring{fill:none !important;stroke:#00E5C7;transition:stroke .25s}
-.desk-tabs{display:none;align-items:center;gap:6px}
-.th-toggle{
-  display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:12px;
-  border:1px solid var(--border);background:rgba(255,255,255,.07);color:#E2E8F0;
-  font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;transition:.2s;
-}
-.th-toggle:hover{border-color:var(--teal);color:var(--teal)}
-.th-toggle svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2}
-.hero-bento{
-  position:relative;display:grid;grid-template-columns:125px 1fr;align-items:stretch;
-  padding:0;overflow:hidden;border-radius:24px;background:var(--glass-deep);
-  backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);
-  border:1px solid var(--border);border-top-color:var(--border-hi);
-  box-shadow:0 20px 44px -10px rgba(0,0,0,.7),0 0 36px -8px rgba(0,229,199,.28),inset 0 1px 0 rgba(255,255,255,.32);
-}
-.bot-banner{position:relative;z-index:1;width:100%;height:100%;display:flex}
-.bot-banner img{width:100%;height:100%;object-fit:cover;object-position:center bottom;display:block}
-.hero-info{
-  position:relative;z-index:1;padding:16px 14px;display:flex;flex-direction:column;justify-content:center;gap:4px;
-  background-image:linear-gradient(135deg, rgba(10,20,32,.72), rgba(7,15,24,.82)),var(--hero-banner);
-  background-size:cover;background-position:center;background-repeat:no-repeat;
-}
-.hero-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--ice);letter-spacing:.2px}
-.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal),0 0 16px #fff;flex-shrink:0;animation:blink 2s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
-.hero-wordmark{
-  font-family:'Montserrat',sans-serif;font-size:clamp(26px,8vw,62px);font-weight:900;line-height:.95;letter-spacing:.03em;text-transform:uppercase;
-  background:linear-gradient(135deg,#FFFFFF 0%,#8CFFF5 38%,#00E5C7 75%,#00A892 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 20px rgba(0,229,199,.32));
-}
-.hero-caption{font-size:12px;line-height:1.35;color:#E2E8F0;font-weight:500}
-.cats-wrap{
-  position:relative;
-  background:transparent;
-  border:none;
-  box-shadow:none;
-  padding:0;
-}
-.cats{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-}
-.cat{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  aspect-ratio:3 / 4.2;
-  padding:0;
-  border-radius:14px;
-  border:1px solid rgba(255,255,255,.16);
-  background:rgba(7,15,26,.85);
-  overflow:hidden;
-  cursor:pointer;
-  text-align:center;
-  container-type:inline-size;
-}
-.cat-img{
-  width:100%;
-  height:68%;
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-  border-bottom:1px solid rgba(255,255,255,.12);
-  flex-shrink:0;
-}
-.cat-title-box{
-  width:100%;
-  height:32%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:4px 5px;
-  background:linear-gradient(180deg, #091524 0%, #050C16 100%);
-}
-.cat-title{
-  font-family:'Montserrat',sans-serif;
-  font-size:7.6cqw;
-  font-weight:900;
-  line-height:1.1;
-  letter-spacing:0;
-  text-transform:uppercase;
-  white-space:nowrap;
-  background:linear-gradient(115deg, #E0F7FA 0%, #67E8F9 28%, #06B6D4 58%, #2DD4BF 80%, #0284C7 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-.cat.on{
-  border:1.5px solid #FFFFFF;
-  box-shadow:0 0 18px rgba(255,255,255,.38), inset 0 0 10px rgba(255,255,255,.15);
-}
-.cat.on .cat-img{
-  border-bottom-color:rgba(255,255,255,.55);
-}
-.bento-grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
-.bento-card{
-  position:relative;background:var(--glass-deep);backdrop-filter:blur(26px) saturate(180%);
-  -webkit-backdrop-filter:blur(26px) saturate(180%);border-radius:22px;border:1px solid var(--border);
-  border-top-color:var(--border-hi);
-  box-shadow:0 16px 36px -10px rgba(0,0,0,.62),0 0 22px -10px rgba(0,229,199,.16),inset 0 1px 0 rgba(255,255,255,.26);
-  padding:15px 14px;
-}
-.form-stack{display:flex;flex-direction:column;gap:11px}
-.step-card{transition:opacity .25s ease,transform .25s ease}
-.step-card.hd{display:none}
-.step-card.show{animation:stepIn .28s ease forwards}
-@keyframes stepIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-/* РОМБОВИДНАЯ 3D-ИКОНКА КАЖДОГО ПУНКТА (СРЕЗАЕТ ФОН ПО КОНТУРУ ПЛАТФОРМЫ) */
-.step-head{display:flex;align-items:center;gap:11px;margin-bottom:10px}
-.step-head label{margin-bottom:0;flex:1}
-.step-dia-wrap{
-  width:52px;height:52px;flex-shrink:0;
-  filter:drop-shadow(0 6px 12px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(0,229,199,.22));
-}
-.step-dia{
-  width:100%;height:100%;
-  background-size:138%;background-position:center 52%;background-repeat:no-repeat;
-  clip-path:polygon(50% 0%, 100% 34%, 100% 66%, 50% 100%, 0% 66%, 0% 34%);
-}
-.sec-lbl{font-size:13px;font-weight:800;color:#E2E8F0;margin-bottom:10px;display:flex;align-items:center;gap:7px}
-.cust{display:none;margin:10px 0 0}.cust.on{display:block}
-.opt-tag{font-size:11px;font-weight:600;color:var(--mut);margin-left:auto}
-label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#E2E8F0;margin-bottom:8px}
-.n{
-  background:var(--mint-grad);color:#03120F;
-  font-family:'Montserrat',sans-serif;font-size:11px;font-weight:900;
-  width:21px;height:21px;border-radius:7px;
-  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
-  box-shadow:0 4px 12px rgba(0,229,199,.32),inset 0 1px 0 rgba(255,255,255,.8);
-}
-input,textarea{
-  width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--border);
-  background:rgba(6,12,20,.65);color:#fff;font-size:14px;outline:0;transition:.18s;
-  box-shadow:inset 0 2px 4px rgba(0,0,0,.25);
-}
-input::placeholder,textarea::placeholder{color:#64748B}
-input:focus,textarea:focus{border-color:var(--teal);background-color:rgba(10,18,28,.88);box-shadow:0 0 0 3px rgba(0,229,199,.18)}
-textarea{resize:vertical;min-height:76px}
-.srch-wrap{position:relative}
-.srch-inp{padding-left:36px}
-.srch-ic{
-  position:absolute;left:11px;top:50%;transform:translateY(-50%);
-  width:16px;height:16px;stroke:var(--teal);fill:none;stroke-width:2.3;pointer-events:none;
-}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.chip{
-  padding:7px 11px;border-radius:10px;border:1px solid var(--border);
-  background:rgba(6,12,20,.62);color:#CBD5E1;font-size:12px;font-weight:700;
-  cursor:pointer;transition:.15s;
-}
-.chip:hover{border-color:var(--teal);color:var(--ice)}
-.chip.on{
-  border-color:transparent;background:var(--mint-grad);color:#03120F;
-  font-weight:800;box-shadow:0 4px 14px rgba(0,229,199,.32),inset 0 1px 0 rgba(255,255,255,.8);
-}
-.gps-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
-.geo{
-  padding:8px 13px;border-radius:11px;border:0;
-  background:var(--mint-grad);color:#03120F;
-  font-family:'Montserrat',sans-serif;font-size:12px;font-weight:900;letter-spacing:.15px;
-  cursor:pointer;display:inline-flex;align-items:center;gap:6px;
-  box-shadow:0 5px 16px rgba(0,229,199,.34),inset 0 1px 0 rgba(255,255,255,.85);transition:.18s;
-}
-.geo:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,229,199,.48)}
-.gps-pin{
-  width:16px;height:16px;flex-shrink:0;
-  filter:drop-shadow(0 2px 5px rgba(239,68,68,.55));
-}
-.gps-msg{
-  display:none;margin-top:9px;padding:8px 11px;border-radius:10px;
-  font-size:12px;font-weight:700;line-height:1.35;
-}
-.gps-msg.err{display:block;background:rgba(239,68,68,.16);border:1px solid rgba(239,68,68,.45);color:#FCA5A5}
-.gps-msg.ok-m{display:block;background:rgba(0,229,199,.14);border:1px solid rgba(165,255,246,.4);color:var(--ice)}
-.reg-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.reg-pill{
-  display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;
-  background:rgba(0,229,199,.12);border:1px solid rgba(165,255,246,.38);
-  color:#fff;font-size:14px;font-weight:800;flex:1;
-}
-.next-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  padding:11px 16px;border-radius:12px;border:0;
-  background:var(--mint-grad);
-  color:#03120F;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:900;
-  letter-spacing:.2px;cursor:pointer;flex-shrink:0;
-  box-shadow:0 6px 18px rgba(0,229,199,.34),inset 0 1px 0 rgba(255,255,255,.85);transition:.18s;
-}
-.next-btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,229,199,.48)}
-.next-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.next-btn.done{background:var(--mint-grad);color:#03120F;opacity:.92}
-.sub-hint{font-size:11.5px;color:#94A3B8;margin-top:6px;line-height:1.35}
-.fb-tog{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.fb-opt{
-  display:flex;align-items:center;gap:6px;padding:9px 10px;border-radius:10px;
-  border:1px solid var(--border);background:rgba(6,12,20,.58);color:#CBD5E1;
-  font-size:12px;font-weight:700;cursor:pointer;transition:.15s;
-}
-.fb-opt.on{border-color:var(--teal);background:rgba(0,229,199,.2);color:#fff}
-.chk-b{
-  width:16px;height:16px;border-radius:5px;border:1.5px solid rgba(165,255,246,.45);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10.5px;color:transparent;
-}
-.fb-opt.on .chk-b{background:var(--mint-grad);border-color:transparent;color:#03120F;font-weight:900}
-.fb-sub{margin-top:9px}.fb-sub.hd{display:none}
-.fb-ways{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:8px}
-.way{
-  display:flex;align-items:center;justify-content:center;gap:7px;
-  padding:8px 8px;border-radius:10px;border:1px solid var(--border);background:rgba(6,12,20,.58);
-  color:#94A3B8;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;
-}
-.way.on{border-color:var(--teal);background:rgba(0,229,199,.22);color:var(--ice)}
-.way-ic{
-  width:20px;height:20px;border-radius:50%;flex-shrink:0;overflow:hidden;
-  display:inline-flex;align-items:center;justify-content:center;
-  background-size:cover;background-position:center;background-repeat:no-repeat;
-  border:1px solid rgba(165,255,246,.32);
-}
-.way-tg{background-image:var(--tg-logo)}
-.way-max{background-image:var(--max-logo)}
-.way-svg{background:rgba(0,229,199,.16);color:var(--ice)}
-.way.on .way-svg{background:var(--mint-grad);color:#03120F;border-color:transparent}
-.way-svg svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-.fz-lbl{display:flex;align-items:flex-start;gap:9px;margin:0 0 12px;cursor:pointer;font-size:11.5px;color:#94A3B8;line-height:1.35;user-select:none}
-.fz-lbl input{width:17px;height:17px;margin-top:1px;accent-color:var(--teal);flex-shrink:0;cursor:pointer;box-shadow:none}
-.fl{
-  border:1.5px dashed rgba(165,255,246,.5);background:rgba(0,229,199,.08);border-radius:13px;
-  padding:12px;color:var(--ice);font-size:13px;font-weight:700;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;
-}
-.fl.hd{display:none}
-.fls{display:flex;flex-direction:column;gap:6px;margin-top:7px}.fls:empty{display:none}
-.fi-it{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:10px;background:rgba(6,12,20,.65);border:1px solid var(--border);font-size:12px;color:#E2E8F0}
-.fi-l{display:flex;align-items:center;gap:8px;flex:1}
-.fi-th{width:30px;height:30px;border-radius:6px;object-fit:cover;background:#0d141d;flex-shrink:0;border:1px solid rgba(165,255,246,.35);display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:10px;font-weight:900}
-.fi-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
-.fi-rm{width:26px;height:26px;border-radius:7px;border:1px solid rgba(239,68,68,.35);background:rgba(239,68,68,.15);color:#FCA5A5;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
-.btn{
-  width:100%;padding:14px;border:0;border-radius:14px;
-  background:var(--mint-grad);
-  color:#03120F;font-family:'Montserrat',sans-serif;font-size:14.5px;font-weight:900;
-  letter-spacing:.3px;text-transform:uppercase;cursor:pointer;
-  box-shadow:0 8px 24px rgba(0,229,199,.4),inset 0 1px 1px rgba(255,255,255,.85);transition:.18s;
-}
-.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 12px 30px rgba(0,229,199,.55)}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.ok{display:none;text-align:center;padding:28px 14px}
-.ok-i{width:54px;height:54px;border-radius:50%;background:var(--mint-grad);color:#03120F;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 0 24px rgba(0,229,199,.45),inset 0 1px 1px rgba(255,255,255,.85)}
-.ok h2{font-family:'Montserrat',sans-serif;color:#fff;margin-bottom:6px;font-size:20px}
-.ok p{color:#94A3B8;font-size:13.5px;margin-bottom:16px}
-.ic{width:15px;height:15px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2.2}
-.alg-h{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;color:var(--ice);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;display:flex;align-items:center;gap:7px}
-.alg-g{position:relative;display:flex;flex-direction:column;gap:10px}
-.st{
-  position:relative;padding:12px 12px 12px 42px;border-radius:16px;
-  background:var(--glass);border:1px solid var(--border);
-  display:flex;flex-direction:column;gap:3px;transition:.2s;
-}
-.st:hover{border-color:rgba(0,229,199,.45);transform:translateY(-1px)}
-.st::before{
-  content:'';position:absolute;left:20px;top:35px;bottom:-12px;width:2px;
-  background:linear-gradient(180deg,rgba(0,229,199,.5),rgba(0,229,199,.08));
-}
-.st:last-child::before{display:none}
-.st-num{
-  position:absolute;left:10px;top:11px;width:22px;height:22px;border-radius:7px;
-  background:var(--mint-grad);color:#03120F;
-  font-family:'Montserrat',sans-serif;font-size:11px;font-weight:900;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 12px rgba(0,229,199,.32),inset 0 1px 0 rgba(255,255,255,.8);
-}
-.st-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;font-weight:800;color:#F8FAFC}
-.st-tag{
-  font-family:'Montserrat',sans-serif;font-size:9.5px;font-weight:900;text-transform:uppercase;
-  color:#03120F;background:var(--mint-grad);padding:2px 7px;border-radius:6px;
-  box-shadow:0 2px 8px rgba(0,229,199,.25),inset 0 1px 0 rgba(255,255,255,.8);
-}
-.st p{font-size:11.5px;color:#94A3B8;line-height:1.38}
-.alg-note{
-  margin-top:11px;padding:10px 12px;border-radius:13px;
-  background:rgba(0,229,199,.09);border:1px dashed rgba(165,255,246,.35);
-  font-size:11.5px;color:var(--ice);line-height:1.35;display:flex;align-items:center;gap:8px;
-}
-.alg-note svg{width:16px;height:16px;stroke:var(--teal);fill:none;stroke-width:2.2;flex-shrink:0}
-.dock{
-  position:fixed;bottom:calc(8px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
-  width:calc(100% - 24px);max-width:440px;z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:6px;
-  padding:5px;border-radius:18px;background:var(--glass-deep);backdrop-filter:blur(24px) saturate(180%);
-  -webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--border);border-top-color:var(--border-hi);
-  box-shadow:0 14px 32px rgba(0,0,0,.85),0 0 22px rgba(0,229,199,.2);
-}
-.dk-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 8px;border-radius:13px;border:1px solid transparent;background:none;font-size:12.5px;font-weight:800;cursor:pointer}
-.dk-btn.on{color:var(--ice);background:rgba(0,229,199,.18);border-color:rgba(165,255,246,.42)}
-.dk-btn.lk{color:#64748B;cursor:not-allowed}
-.dk-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.1;flex-shrink:0}
-.bdg{background:var(--mint-grad);color:#03120F;font-size:8.5px;font-weight:900;padding:2px 5px;border-radius:5px;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Новая помощь бизнесу — Пермский край</title><style>
+:root{--p:#00B8B0;--pl:#E6F9F8;--d:#111827;--m:#6B7280;--b:#E5E7EB}*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#F3F4F6;color:var(--d);font-size:14px;padding-bottom:84px}.app{max-width:520px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 25px rgba(0,0,0,.05)}
+.cover{height:145px;background:linear-gradient(135deg,#0F172A 0%,#008F88 65%,#00C7BE 100%);position:relative;padding:14px;display:flex;justify-content:space-between;align-items:flex-start}
+.badge{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);color:#fff;font-size:11px;font-weight:700;padding:5px 10px 5px 7px;border-radius:99px;letter-spacing:.03em;display:inline-flex;align-items:center;gap:7px}
+.nl-logo{width:20px;height:20px;border-radius:50%;background:#00C7BE;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ava{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#00C7BE,#008F88);color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;border:4px solid #fff;position:absolute;bottom:-36px;left:16px;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.head{padding:44px 16px 14px}.head h1{font-size:21px;font-weight:800;display:flex;align-items:center;gap:6px}.loc{color:var(--m);font-size:13px;margin-top:3px}
+.sec{padding:4px 16px 12px}.sec-t{font-size:18px;font-weight:800;margin-bottom:10px}
+.srch{position:relative;margin-bottom:12px}.srch input{width:100%;padding:10px 12px 10px 36px;border:1.5px solid var(--b);border-radius:12px;font-size:16px;outline:none;background:#F9FAFB}
+.srch input:focus{border-color:var(--p);background:#fff}.srch svg{position:absolute;left:11px;top:12px;width:17px;height:17px;stroke:var(--m);fill:none;stroke-width:2}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{padding:8px 14px;border-radius:10px;background:#F3F4F6;color:var(--d);font-weight:600;font-size:13px;white-space:nowrap;cursor:pointer}
+.tab.act{background:var(--p);color:#fff}
+.promo{margin:10px 16px;background:var(--pl);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.promo-ic{width:34px;height:34px;border-radius:10px;background:#fff;color:var(--p);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.grp-t{font-size:17px;font-weight:800;padding:14px 16px 6px}
+.item{padding:14px 16px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+.item b{display:block;font-size:14.5px;line-height:1.3;margin-bottom:4px}.item span{display:block;font-size:12.5px;color:var(--m);line-height:1.35}
+.item .pr{font-weight:700;font-size:13.5px;color:var(--p);margin-top:6px}
+.chk{width:22px;height:22px;border:2px solid #D1D5DB;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:.15s}
+.item.sel .chk{background:var(--p);border-color:var(--p)}.chk svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:3;display:none}.item.sel .chk svg{display:block}
+.bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#fff;border-top:1px solid var(--b);padding:12px 16px;display:none;justify-content:space-between;align-items:center;box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+.btn{background:var(--p);color:#fff;border:none;padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:20;align-items:flex-end;justify-content:center}
+.box{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px;max-height:90vh;overflow-y:auto}
+label{display:block;font-size:12px;font-weight:600;margin:10px 0 4px}input.f,select.f,textarea.f{width:100%;padding:10px 12px;border:1.5px solid var(--b);border-radius:11px;font-size:16px;outline:none}
+.gps-row{display:flex;gap:8px;align-items:center}.gps-btn{background:var(--pl);color:#008F88;border:1.5px solid #99F6E4;padding:10px 12px;border-radius:11px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ok-box{display:none;text-align:center;padding:18px 8px 8px}.ok-ic{width:64px;height:64px;border-radius:50%;background:var(--pl);color:var(--p);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.ok-num{display:inline-block;background:#F3F4F6;color:var(--d);font-weight:800;font-size:15px;padding:6px 14px;border-radius:10px;margin:10px 0 16px;letter-spacing:.04em}
+</style></head><body><div class="app">
+<div class="cover"><span class="badge"><span class="nl-logo"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V5l7 7 7-7v14"/></svg></span>НОВЫЕ ЛЮДИ • ПРИЕМНАЯ ГД РФ</span><div class="ava">НПБ</div></div>
+<div class="head"><h1>Новая помощь бизнесу</h1><div class="loc">Пермский край • Юридическая поддержка предпринимателей</div></div>
+<div class="sec"><div class="sec-t">Выбрать направление</div>
+<div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg><input id="q" placeholder="Найти вопрос или проблему..." oninput="render()"></div>
+<div class="tabs" id="tabs"></div></div>
+<div class="promo" onclick="openForm('Экспресс-разбор ситуации с юристом')"><div class="promo-ic"><svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.5"><path d="M12 5v14M5 12h14"/></svg></div><div style="flex:1;font-size:13px;font-weight:600">Бесплатная консультация юриста приемной по срочным вопросам</div><svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:var(--m);fill:none;stroke-width:2"><path d="M9 18l6-6-6-6"/></svg></div>
+<div id="list"></div></div>
 
-body.lt{
-  background:
-    radial-gradient(circle at 14% 8%, rgba(0,229,199,.25), transparent 45%),
-    linear-gradient(165deg,rgba(234,246,252,.88),rgba(218,238,248,.94)),
-    var(--bg) center/cover no-repeat fixed;
-  color:#0F172A;
-}
-body.lt .top-pill,body.lt .hero-bento,body.lt .bento-card,body.lt .dock{
-  background:linear-gradient(155deg,rgba(255,255,255,.82),rgba(242,250,254,.92));
-  border-color:rgba(255,255,255,.95);
-  box-shadow:0 18px 40px -12px rgba(15,23,42,.15);
-}
-body.lt .nl-mini{filter:none}
-body.lt .nl-mini .nl-txt{fill:#111315}
-body.lt .nl-mini .nl-ring{fill:none !important;stroke:#00A892}
-body.lt .hero-info{background-image:linear-gradient(135deg, rgba(255,255,255,.78), rgba(240,248,252,.86)),var(--hero-banner)}
-body.lt .th-toggle{background:rgba(255,255,255,.82);border-color:rgba(15,23,42,.12);color:#1E293B}
-body.lt .hero-wordmark{background:linear-gradient(135deg,#00B8A0 0%,#008F7C 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-body.lt .hero-caption,body.lt .st p,body.lt .ok p,body.lt .sub-hint{color:#475569}
-body.lt .hero-tag,body.lt .alg-h,body.lt .dk-btn.on{color:#008F7C}
-body.lt .sec-lbl,body.lt label,body.lt .st-top,body.lt .ok h2{color:#0F172A}
-body.lt .step-dia-wrap{filter:drop-shadow(0 6px 12px rgba(15,23,42,.2)) drop-shadow(0 0 8px rgba(0,180,155,.18))}
-body.lt .cat{background:#091524;border-color:rgba(15,23,42,.18)}
-body.lt .cat-img{border-bottom-color:rgba(255,255,255,.14)}
-body.lt .cat-title-box{background:linear-gradient(180deg, #091524 0%, #050C16 100%)}
-body.lt .cat.on{border:1.5px solid #FFFFFF;box-shadow:0 6px 18px rgba(2,132,199,.25)}
-body.lt input,body.lt textarea{background-color:rgba(255,255,255,.88);border-color:rgba(15,23,42,.14);color:#0F172A}
-body.lt .chip{background:rgba(255,255,255,.82);border-color:rgba(15,23,42,.12);color:#334155}
-body.lt .chip:hover{border-color:#00A892;color:#008F7C}
-body.lt .chip.on{background:var(--mint-grad);border-color:transparent;color:#03120F}
-body.lt .gps-msg.err{background:rgba(239,68,68,.12);border-color:rgba(220,38,38,.35);color:#B91C1C}
-body.lt .gps-msg.ok-m{background:rgba(0,180,155,.14);border-color:rgba(0,168,146,.38);color:#007A6A}
-body.lt .reg-pill{background:rgba(0,180,155,.12);border-color:rgba(0,168,146,.38);color:#0F172A}
-body.lt .st{background:rgba(255,255,255,.68);border-color:rgba(15,23,42,.1)}
-body.lt .alg-note{background:rgba(0,180,155,.1);border-color:rgba(0,168,146,.35);color:#008F7C}
-body.lt .alg-note svg{stroke:#008F7C}
-body.lt .fb-opt,body.lt .way{background:rgba(255,255,255,.8);border-color:rgba(15,23,42,.12);color:#334155}
-body.lt .fb-opt.on,body.lt .way.on{background:rgba(0,229,199,.24);border-color:#00A892;color:#03120F}
-body.lt .chk-b{border-color:rgba(0,168,146,.55)}
-body.lt .fb-opt.on .chk-b{background:var(--mint-grad);border-color:transparent;color:#03120F}
-body.lt .way-ic{border-color:rgba(15,23,42,.15)}
-body.lt .way-svg{background:rgba(0,180,155,.16);color:#008F7C}
-body.lt .way.on .way-svg{background:var(--mint-grad);color:#03120F;border-color:transparent}
-body.lt .fz-lbl{color:#475569}
-body.lt .fl{background:rgba(255,255,255,.68);border-color:rgba(0,168,146,.5);color:#008F7C}
-body.lt .fi-it{background:rgba(255,255,255,.88);border-color:#CBD5E1;color:#1E293B}
-@media(min-width:840px){
-  body{padding:24px 24px 48px}
-  .app-shell{gap:18px}
-  .top-pill{padding:12px 20px}
-  .nl-mini{width:130px}
-  .desk-tabs{display:flex}
-  .dock{display:none}
-  .hero-bento{grid-template-columns:230px 1fr;min-height:210px}
-  .hero-info{padding:28px 34px}
-  .hero-caption{font-size:14.5px;max-width:580px;margin-top:4px}
-  .cats{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-  .bento-grid{grid-template-columns:1fr 330px;gap:18px}
-  .bento-card{padding:20px}
-  .fb-ways{grid-template-columns:repeat(4,1fr)}
-}
-</style>
-</head>
-<body>
-<div class="app-shell">
-  <header class="top-pill">
-    <svg class="nl-mini" viewBox="0 0 320 205" aria-label="Партия Новые люди">
-      <defs>
-        <filter id="nlBrush" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" result="noise"/>
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
-        </filter>
-      </defs>
-      <g filter="url(#nlBrush)">
-        <text class="nl-txt" x="34" y="24" font-family="'Montserrat',sans-serif" font-weight="800" font-size="22" letter-spacing="11">ПАРТИЯ</text>
-        <text class="nl-txt" x="30" y="90" font-family="'Montserrat',sans-serif" font-weight="900" font-size="68" letter-spacing="1.5">НОВЫЕ</text>
-        <text class="nl-txt" x="35" y="170" font-family="'Montserrat',sans-serif" font-weight="900" font-size="70" letter-spacing="1.5">ЛЮДИ</text>
-        <path class="nl-ring" fill="none" stroke-width="6.5" stroke-linecap="round" d="M 105 186 C 34 183, 10 168, 11 146 C 12 121, 66 105, 160 105 C 254 105, 307 121, 307 146 C 307 171, 250 187, 156 187 C 124 187, 96 185, 80 182"/>
-      </g>
-    </svg>
+<div class="bar" id="bar"><div><div style="font-size:12px;color:var(--m)">Выбрано вопросов: <b id="cnt" style="color:var(--d)">0</b></div><b style="color:var(--p)">Бесплатно (Прикамье)</b></div><button class="btn" onclick="openForm()">Продолжить</button></div>
 
-    <div class="desk-tabs">
-      <button type="button" class="dk-btn on">
-        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-        <span>Предложить идею</span>
-      </button>
-      <button type="button" class="dk-btn lk" disabled>
-        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <span>Проекты</span>
-        <span class="bdg">Скоро</span>
-      </button>
-    </div>
-
-    <button type="button" class="th-toggle" id="thb" onclick="tglTh()">
-      <svg id="thi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-      <span id="tht">Светлая</span>
-    </button>
-  </header>
-
-  <section class="hero-bento">
-    <div class="bot-banner">
-      <img id="lg" src="https://avatars.mds.yandex.net/get-altay/21012565/2a000001a27f1f239281a42f19e5fdcd878b/M" alt="Новатор">
-    </div>
-    <div class="hero-info">
-      <div class="hero-tag"><span class="pulse-dot"></span>Пермский край • 24/7</div>
-      <h1 class="hero-wordmark">НОВАТОР</h1>
-      <p class="hero-caption">Веб - сайт гражданских инициатив.</p>
-    </div>
-  </section>
-
-  <section class="cats-wrap" aria-label="Направления идей">
-    <div class="sec-lbl"><span class="n">1</span>Выберите направление или впишите своё</div>
-    <div class="cats" id="cats">
-      <button type="button" class="cat on" onclick="setC('Благоустройство',this)">
-        <div class="cat-img" style="background-image:var(--cat-img-1)"></div>
-        <div class="cat-title-box"><span class="cat-title">Благоустройство</span></div>
-      </button>
-      <button type="button" class="cat" onclick="setC('Транспорт',this)">
-        <div class="cat-img" style="background-image:var(--cat-img-2)"></div>
-        <div class="cat-title-box"><span class="cat-title">Транспорт</span></div>
-      </button>
-      <button type="button" class="cat" onclick="setC('Экология',this)">
-        <div class="cat-img" style="background-image:var(--cat-img-3)"></div>
-        <div class="cat-title-box"><span class="cat-title">Экология</span></div>
-      </button>
-      <button type="button" class="cat" onclick="setC('Соцсфера',this)">
-        <div class="cat-img" style="background-image:var(--cat-img-4)"></div>
-        <div class="cat-title-box"><span class="cat-title">Соцсфера</span></div>
-      </button>
-      <button type="button" class="cat" onclick="setC('Цифровизация',this)">
-        <div class="cat-img" style="background-image:var(--cat-img-5)"></div>
-        <div class="cat-title-box"><span class="cat-title">Цифровизация</span></div>
-      </button>
-      <button type="button" class="cat" onclick="setC('Своя идея',this)">
-        <div class="cat-img" style="background-image:var(--cat-img-6)"></div>
-        <div class="cat-title-box"><span class="cat-title">Своя идея</span></div>
-      </button>
-    </div>
-    <div class="cust" id="cst"><input id="ct" placeholder="Напишите название вашей идеи или темы..."></div>
-  </section>
-  <main class="bento-grid">
-    <div>
-      <form id="f" class="form-stack" autocomplete="off">
-        <input type="hidden" id="tp" value="Благоустройство">
-        <input type="hidden" id="rg" value="Пермский край">
-        <input type="hidden" id="mun" value="">
-        <input type="hidden" id="rnVal" value="">
-
-        <div class="bento-card step-card" id="stReg">
-          <div class="step-head">
-            <label><span class="n">2</span>Ваш регион</label>
-            <div class="step-dia-wrap"><div class="step-dia" style="background-image:var(--step-img-1)"></div></div>
-          </div>
-          <div class="reg-row">
-            <div class="reg-pill">
-              <svg class="gps-pin" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#FF3B30"/><circle cx="12" cy="9" r="2.6" fill="#FFFFFF"/></svg>
-              <span>Пермский край</span>
-            </div>
-            <button type="button" class="next-btn" id="btnNextReg" onclick="goMun()">
-              <span>Далее</span>
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </button>
-          </div>
-          <p class="sub-hint">Сейчас приём инициатив открыт для жителей Пермского края.</p>
-        </div>
-
-        <div class="bento-card step-card hd" id="stMun">
-          <div class="step-head">
-            <label for="munInp"><span class="n">3</span>Выберите или введите муниципалитет</label>
-            <div class="step-dia-wrap"><div class="step-dia" style="background-image:var(--step-img-2)"></div></div>
-          </div>
-          <div class="srch-wrap">
-            <svg class="srch-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input id="munInp" class="srch-inp" placeholder="Начните вводить, например: Пермь, Березники..." oninput="fltMun()" required>
-          </div>
-          <div class="chips" id="munChips"></div>
-          <div class="gps-row">
-            <button type="button" class="geo" id="gpsBtn" onclick="detectGps()">
-              <svg class="gps-pin" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#FF3B30"/><circle cx="12" cy="9" r="2.6" fill="#FFFFFF"/></svg>
-              <span>Определить по GPS</span>
-            </button>
-          </div>
-          <div class="gps-msg" id="gpsMsg"></div>
-        </div>
-
-        <div class="bento-card step-card hd" id="stDist">
-          <div class="step-head">
-            <label for="rnInp"><span class="n">4</span>Выберите или введите район</label>
-            <div class="step-dia-wrap"><div class="step-dia" style="background-image:var(--step-img-3)"></div></div>
-          </div>
-          <div class="srch-wrap">
-            <svg class="srch-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input id="rnInp" class="srch-inp" placeholder="Начните вводить название района или посёлка..." oninput="fltRn()" required>
-          </div>
-          <div class="chips" id="rnChips"></div>
-        </div>
-
-        <div class="bento-card step-card hd" id="stMedia">
-          <div class="step-head">
-            <label><span class="n">5</span>Фото, схема или видео <span class="opt-tag">не обязательно</span></label>
-            <div class="step-dia-wrap"><div class="step-dia" style="background-image:var(--step-img-4)"></div></div>
-          </div>
-          <div class="fl" id="fl" onclick="fi.click()">
-            <svg class="ic" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            <span id="ft">Прикрепить фото или видео (до 2 файлов)</span>
-            <input type="file" id="fi" hidden multiple accept="image/*,video/*">
-          </div>
-          <div class="fls" id="fls"></div>
-        </div>
-        <div class="bento-card step-card hd" id="stDesc">
-          <div class="step-head">
-            <label for="ds"><span class="n">6</span>Суть предложения и польза</label>
-            <div class="step-dia-wrap"><div class="step-dia" style="background-image:var(--step-img-5)"></div></div>
-          </div>
-          <textarea id="ds" placeholder="Новая спортплощадка, освещение сквера или велодорожка..." required></textarea>
-        </div>
-
-        <div class="bento-card step-card hd" id="stCnt">
-          <div class="step-head">
-            <label for="cn"><span class="n">7</span>Сколько человек поддерживает</label>
-            <div class="step-dia-wrap"><div class="step-dia" style="background-image:var(--step-img-6)"></div></div>
-          </div>
-          <input id="cn" placeholder="1, семья или весь дом" required>
-        </div>
-
-        <div class="bento-card step-card hd" id="stFb">
-          <div class="step-head">
-            <label><span class="n">8</span>Обратная связь по идее</label>
-            <div class="step-dia-wrap"><div class="step-dia" style="background-image:var(--step-img-7)"></div></div>
-          </div>
-          <div class="fb-tog">
-            <button type="button" class="fb-opt on" id="fbYes" onclick="setFb(true)"><span class="chk-b">✓</span><span>Получить ответ</span></button>
-            <button type="button" class="fb-opt" id="fbNo" onclick="setFb(false)"><span class="chk-b">✓</span><span>Не получать</span></button>
-          </div>
-          <div class="fb-sub" id="fbSub">
-            <div class="fb-ways">
-              <button type="button" class="way on" onclick="setWay('Телефон',this)">
-                <span class="way-ic way-svg"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-                <span>Телефон</span>
-              </button>
-              <button type="button" class="way" onclick="setWay('Почта',this)">
-                <span class="way-ic way-svg"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
-                <span>Почта</span>
-              </button>
-              <button type="button" class="way" onclick="setWay('Telegram',this)">
-                <span class="way-ic way-tg"></span>
-                <span>Telegram</span>
-              </button>
-              <button type="button" class="way" onclick="setWay('Max',this)">
-                <span class="way-ic way-max"></span>
-                <span>Max</span>
-              </button>
-            </div>
-            <input id="fbVal" placeholder="+7 (999) 000-00-00" required>
-          </div>
-        </div>
-
-        <div class="bento-card step-card hd" id="stSub">
-          <div class="step-head">
-            <label><span class="n">9</span>Подтверждение и отправка</label>
-            <div class="step-dia-wrap"><div class="step-dia" style="background-image:var(--step-img-8)"></div></div>
-          </div>
-          <label class="fz-lbl">
-            <input type="checkbox" id="fz" required>
-            <span>Я даю согласие на обработку персональных данных в соответствии со ст. 9 Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных»</span>
-          </label>
-          <button class="btn" id="bt">Предложить идею</button>
-        </div>
-      </form>
-
-      <div class="bento-card ok" id="ok">
-        <div class="ok-i"><svg class="ic" style="width:28px;height:28px" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-        <h2>Предложение отправлено</h2>
-        <p>Предложение передано в региональный отдел партии «Новые люди».</p>
-        <button class="btn" onclick="rstF()">Предложить ещё</button>
-      </div>
-    </div>
-    <aside class="bento-card">
-      <div class="alg-h">
-        <svg class="ic" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-        Как работает веб-сайт
-      </div>
-      <div class="alg-g">
-        <div class="st">
-          <span class="st-num">1</span>
-          <div class="st-top"><span>Подача заявки</span><span class="st-tag">1 мин</span></div>
-          <p>Указываете муниципалитет, район и суть идеи. Фото или видео — по желанию.</p>
-        </div>
-        <div class="st">
-          <span class="st-num">2</span>
-          <div class="st-top"><span>Анализ в штабе</span><span class="st-tag">24/7</span></div>
-          <p>Команда отделения изучает проблему, масштаб и поддержку жителей.</p>
-        </div>
-        <div class="st">
-          <span class="st-num">3</span>
-          <div class="st-top"><span>Проработка решения</span><span class="st-tag">Проект</span></div>
-          <p>Готовим депутатский запрос, дорожную карту или общественный проект.</p>
-        </div>
-        <div class="st">
-          <span class="st-num">4</span>
-          <div class="st-top"><span>Реализация</span><span class="st-tag">Результат</span></div>
-          <p>Добиваемся запуска инициативы в вашем районе или по всему Пермскому краю.</p>
-        </div>
-      </div>
-      <div class="alg-note">
-        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        <span>Каждая заявка напрямую попадает в региональный штаб Пермского края.</span>
-      </div>
-    </aside>
-  </main>
-
-  <nav class="dock">
-    <button type="button" class="dk-btn on">
-      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-      <span>Предложить</span>
-    </button>
-    <button type="button" class="dk-btn lk" disabled>
-      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      <span>Проекты</span>
-      <span class="bdg">Скоро</span>
-    </button>
-  </nav>
-</div>
+<div class="modal" id="mod"><div class="box"><div id="fbox"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3>Оформление заявки</h3><button onclick="mod.style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer">×</button></div>
+<div id="chosen" style="font-size:12.5px;color:#008F88;background:var(--pl);padding:8px 11px;border-radius:10px;margin-bottom:8px"></div>
+<label>Город / округ Пермского края *</label><div class="gps-row"><select class="f" id="city"><option>г. Пермь</option><option>г. Березники</option><option>г. Соликамск</option><option>г. Чайковский</option><option>г. Кунгур</option><option>г. Лысьва</option><option>Другой округ края</option></select><button type="button" class="gps-btn" id="rb" onclick="getDist()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><span>По GPS</span></button></div>
+<label>Ваше имя *</label><input class="f" id="nm" placeholder="Иван Петров"><label>Телефон / Telegram *</label><input class="f" id="tel" placeholder="+7 (900) 000-00-00">
+<label>Кратко опишите ситуацию</label><textarea class="f" id="desc" style="height:68px" placeholder="Детали вопроса..."></textarea>
+<label style="display:flex;gap:8px;font-weight:400;color:var(--m);margin:10px 0"><input type="checkbox" id="ok" checked style="width:16px">Согласен на обработку ПДн (152-ФЗ)</label>
+<button class="btn" id="sbtn" style="width:100%" onclick="send()">Отправить заявку юристу</button></div>
+<div class="ok-box" id="okbox"><div class="ok-ic"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h3 style="font-size:19px;font-weight:800">Обращение отправлено</h3><div class="ok-num" id="oknum">PRM-0000</div><p style="font-size:13.5px;color:var(--m);line-height:1.45;margin-bottom:18px">Ваша заявка передана в приемную. Юрист свяжется с вами в ближайшее время.</p><button class="btn" style="width:100%" onclick="location.reload()">Готово</button></div></div></div>
 <script>
-const SCRIPT_URL='https://google.com';
-let selF=[],needFb=true,fbWay='Телефон';
-
-const DISTRICTS={
-  'г. Пермь':['Дзержинский район','Индустриальный район','Кировский район','Ленинский район','Мотовилихинский район','Орджоникидзевский район','Свердловский район','Посёлок Новые Ляды'],
-  'г. Березники':['Центральный район','Усолье','Микрорайон Любимов','Абрамово','Семино','Зырянка','Посёлок Железнодорожный'],
-  'Соликамский муниципальный округ':['Южная часть (Центр)','Северная часть (Боровск)','Клестовка','Калийный','Тюлькино','Половодово'],
-  'Чайковский городской округ':['Основной район (Центр)','Заринский микрорайон','Уральский микрорайон','Текстильщик','Сайгатский','Марковский','Фоки'],
-  'Кунгурский муниципальный округ':['Центр (Кунгур)','Нагорный','Засылвенский','Первомайский','Черёмушки','Плеханово','Шадейка','Комсомольский'],
-  'Лысьвенский городской округ':['Центр (Лысьва)','Травянка','Орджоникидзе','Первомайский','Комсомольский','Кын','Кормовище'],
-  'Краснокамский городской округ':['Центр (Краснокамск)','Запальта','МЖК','Гознак','Оверята','Майский','Стряпунята'],
-  'Чусовской городской округ':['Новый город','Старый город','Дальний Восток','Лямино','Скальный','Калино','Верхнечусовские Городки'],
-  'Добрянский городской округ':['Центр (Добрянка)','Копылово','Крутая Гора','Полазна','Вильва','Дивья','Перемское'],
-  'Чернушинский городской округ':['Центр (Чернушка)','Нефтяников','Южный','Северный','Брод','Павловка','Рябки']
-};
-const MUN_LIST=Object.keys(DISTRICTS);
-
-const SN='<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>',MN='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-const apTh=l=>{document.body.classList.toggle('lt',l);thi.innerHTML=l?MN:SN;tht.textContent=l?'Тёмная':'Светлая'};
-const tglTh=()=>{const l=!document.body.classList.contains('lt');apTh(l);try{localStorage.setItem('fx_th',l?'lt':'dk')}catch(e){}};
-try{if(localStorage.getItem('fx_th')==='lt')apTh(true)}catch(e){}
-
-const showStep=el=>{if(!el)return;el.classList.remove('hd');el.classList.add('show')};
-const revealRest=()=>['stMedia','stDesc','stCnt','stFb','stSub'].forEach(id=>showStep(document.getElementById(id)));
-
-const renderChips=(boxEl,items,curVal,onPick)=>{
-  boxEl.innerHTML='';
-  items.forEach(txt=>{
-    const b=document.createElement('button');
-    b.type='button';
-    b.className='chip'+(txt===curVal?' on':'');
-    b.textContent=txt;
-    b.onclick=()=>onPick(txt);
-    boxEl.appendChild(b);
-  });
-};
-
-const fltMun=()=>{
-  const q=munInp.value.trim().toLowerCase();
-  mun.value=munInp.value.trim();
-  const filtered=q?MUN_LIST.filter(x=>x.toLowerCase().includes(q)):MUN_LIST;
-  renderChips(munChips,filtered,mun.value,pickMun);
-  if(mun.value){
-    renderChips(rnChips,DISTRICTS[mun.value]||[],rnVal.value,pickRn);
-    showStep(stDist);
-  }
-};
-
-const fltRn=()=>{
-  const q=rnInp.value.trim().toLowerCase();
-  rnVal.value=rnInp.value.trim();
-  const base=DISTRICTS[mun.value]||[];
-  const filtered=q?base.filter(x=>x.toLowerCase().includes(q)):base;
-  renderChips(rnChips,filtered,rnVal.value,pickRn);
-  if(rnVal.value)revealRest();
-};
-
-const pickMun=val=>{
-  mun.value=val;
-  munInp.value=val;
-  rnVal.value='';
-  rnInp.value='';
-  renderChips(munChips,MUN_LIST,val,pickMun);
-  renderChips(rnChips,DISTRICTS[val]||[],'',pickRn);
-  showStep(stDist);
-};
-
-const pickRn=val=>{
-  rnVal.value=val;
-  rnInp.value=val;
-  renderChips(rnChips,DISTRICTS[mun.value]||[],val,pickRn);
-  revealRest();
-};
-
-renderChips(munChips,MUN_LIST,'',pickMun);
-const goMun=()=>{
-  btnNextReg.classList.add('done');
-  btnNextReg.innerHTML='<span>Выбрано</span><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
-  showStep(stMun);
-};
-const setGpsMsg=(txt,type)=>{
-  gpsMsg.textContent=txt;
-  gpsMsg.className='gps-msg '+type;
-};
-
-const detectGps=()=>{
-  const sp=gpsBtn.querySelector('span');
-  if(!navigator.geolocation){setGpsMsg('Геолокация не поддерживается вашим браузером.','err');return}
-  sp.textContent='Определяем...';
-  gpsMsg.className='gps-msg';
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbz8KoxJKEodaS64pKR8ELDx77J-zXXqMwq5Ygg992I4ST4dn4wDjKfTWssxWv_sgRox/exec';
+const data=[
+{c:'Налоги и проверки',t:'Оспаривание штрафов и предписаний КНД',d:'Разбор актов проверок, подготовка возражений и жалоб'},
+{c:'Налоги и проверки',t:'Споры с ФНС и блокировка операций',d:'Помощь при доначислениях и требованиях налоговой'},
+{c:'Маркетплейсы',t:'Необоснованные штрафы Wildberries / Ozon',d:'Анализ удержаний, подготовка досудебных претензий'},
+{c:'Маркетплейсы',t:'Блокировка карточек и личного кабинета',d:'Юридическое сопровождение разблокировки аккаунта'},
+{c:'Банки и 115-ФЗ',t:'Блокировка расчетного счета по 115-ФЗ',d:'Сбор пояснений для комплаенса банка и ЦБ РФ'},
+{c:'Аренда и НТО',t:'Споры по муниципальной аренде и земле',d:'Снижение ставок, продление договоров в Пермском крае'},
+{c:'Аренда и НТО',t:'Защита нестационарных торговых объектов',d:'Вопросы размещения павильонов и киосков'},
+{c:'Господдержка',t:'Подбор субсидий, грантов и льгот края',d:'Консультация по региональным и федеральным мерам МСП'}
+];
+let cur='Все',sel=new Set();
+const cats=['Все',...new Set(data.map(x=>x.c))];
+tabs.innerHTML=cats.map(c=>`<div class="tab ${c===cur?'act':''}" onclick="cur='${c}';render()">${c}</div>`).join('');
+function render(){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('act',t.textContent===cur));
+  const v=q.value.toLowerCase(),f=data.filter(x=>(cur==='Все'||x.c===cur)&&(x.t.toLowerCase().includes(v)||x.d.toLowerCase().includes(v)));
+  const g=[...new Set(f.map(x=>x.c))];
+  list.innerHTML=g.map(gr=>`<div class="grp-t">${gr}</div>`+f.filter(x=>x.c===gr).map(x=>`<div class="item ${sel.has(x.t)?'sel':''}" onclick="tog('${x.t}')"><div><b>${x.t}</b><span>${x.d}</span><div class="pr">Бесплатно • Приемная ГД</div></div><div class="chk"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div></div>`).join('')).join('');
+}
+function tog(t){sel.has(t)?sel.delete(t):sel.add(t);cnt.textContent=sel.size;bar.style.display=sel.size?'flex':'none';render()}
+function openForm(extra){if(extra)sel.add(extra);chosen.textContent='Выбрано: '+[...sel].join(', ');fbox.style.display='block';okbox.style.display='none';mod.style.display='flex'}
+function setCityVal(val){let opt=[...city.options].find(o=>o.text.toLowerCase().includes(val.toLowerCase()));if(!opt){opt=new Option(val,val);city.add(opt)}city.value=opt.value}
+function getDist(){
+  const s=rb.querySelector('span');
+  if(!navigator.geolocation)return alert('Геолокация не поддерживается');
+  s.textContent='Поиск...';
   navigator.geolocation.getCurrentPosition(async p=>{
+    const lat=p.coords.latitude,lon=p.coords.longitude;
+    let dist='';
     try{
-      const u='https://nominatim.'+'openstreetmap.org/reverse?format=json&lat='+p.coords.latitude+'&lon='+p.coords.longitude+'&accept-language=ru';
-      const r=await fetch(u),d=await r.json(),a=d.address||{};
-      const state=(a.state||a.region||'').toLowerCase();
-      const place=[a.city,a.town,a.municipality,a.county,a.village,a.city_district,a.suburb].filter(Boolean).join(', ');
-      if(!state.includes('пермск')){
-        sp.textContent='Определить по GPS';
-        setGpsMsg('Данный муниципалитет не относится к Пермскому краю'+(place?' ('+place+')':'')+'.','err');
-        return;
-      }
-      const low=place.toLowerCase();
-      let foundMun=MUN_LIST.find(m=>low.includes(m.replace(/^г\.\s*/,'').replace(/\s*(муниципальный|городской)\s*округ/,'').toLowerCase()));
-      if(!foundMun)foundMun=a.city||a.town||a.county||a.municipality||'г. Пермь';
-      mun.value=foundMun;
-      munInp.value=foundMun;
-      renderChips(munChips,MUN_LIST,foundMun,pickMun);
-      showStep(stDist);
-      const dList=DISTRICTS[foundMun]||[];
-      const rawDist=a.city_district||a.suburb||a.borough||a.village||'';
-      let foundDist=dList.find(x=>rawDist&&x.toLowerCase().includes(rawDist.toLowerCase().replace(/\s*район/,'').trim()));
-      if(!foundDist)foundDist=rawDist||(dList[0]||'');
-      renderChips(rnChips,dList,foundDist,pickRn);
-      if(foundDist){
-        rnVal.value=foundDist;
-        rnInp.value=foundDist;
-        revealRest();
-      }
-      sp.textContent='Определено';
-      setGpsMsg('Определено: '+foundMun+(foundDist?', '+foundDist:''),'ok-m');
-    }catch(e){
-      sp.textContent='Определить по GPS';
-      setGpsMsg('Не удалось связаться со службой геокодирования. Выберите вручную.','err');
+      const r=await fetch('https://bigdatacloud.net');
+      const d=await r.json();
+      const adm=(d.localityInfo&&d.localityInfo.administrative)||[];
+      const sub=adm.find(x=>/район|округ/i.test(x.name));
+      dist=sub?`${d.city||''} (${sub.name})`.trim():(d.locality||d.city||'');
+    }catch(e){}
+    if(!dist){
+      try{
+        const r2=await fetch('https://komoot.io');
+        const d2=await r2.json(),pr=(d2.features&&d2.features[0]&&d2.features[0].properties)||{};
+        dist=pr.district||pr.county||pr.city||pr.town||'';
+      }catch(e){}
     }
-  },()=>{
-    sp.textContent='Определить по GPS';
-    setGpsMsg('Доступ к геолокации запрещён. Выберите муниципалитет из списка.','err');
-  },{enableHighAccuracy:true,timeout:10000});
-};
-
-const setC=(v,b)=>{tp.value=v;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('on'));b.classList.add('on');const isO=v==='Своя идея';cst.classList.toggle('on',isO);ct.required=isO;if(isO)ct.focus();const ph={'Благоустройство':'Новая спортплощадка, детская зона или освещение сквера...','Транспорт':'Новый маршрут автобуса, умный светофор или парковка...','Экология':'Раздельный сбор отходов, высадка деревьев или очистка пруда...','Соцсфера':'Кружки для молодёжи, поддержка семей или доступная среда...','Цифровизация':'Городское приложение, онлайн-запись или бесплатный Wi-Fi...','Своя идея':'Подробно опишите вашу инициативу и какую пользу она принесёт...'};ds.placeholder=ph[v]||ph['Своя идея']};
-const setFb=v=>{needFb=v;fbYes.classList.toggle('on',v);fbNo.classList.toggle('on',!v);fbSub.classList.toggle('hd',!v);fbVal.required=v;if(!v)fbVal.value=''};
-const setWay=(w,b)=>{fbWay=w;document.querySelectorAll('.way').forEach(x=>x.classList.remove('on'));b.classList.add('on');const ph={'Телефон':'+7 (999) 000-00-00','Почта':'name@example.ru','Telegram':'@username или номер телефона','Max':'Номер телефона или ник в Max'};fbVal.placeholder=ph[w];fbVal.type=w==='Почта'?'email':w==='Телефон'?'tel':'text';fbVal.focus()};
-const rndF=()=>{fls.innerHTML='';selF.forEach((f,i)=>{const d=document.createElement('div');d.className='fi-it';const isI=f.type.startsWith('image/'),u=isI?URL.createObjectURL(f):'';d.innerHTML=`<div class="fi-l">${isI?`<img class="fi-th" src="${u}">`:`<div class="fi-th">VID</div>`}<span class="fi-nm">${f.name}</span></div><button type="button" class="fi-rm" onclick="delF(${i})" title="Удалить">✕</button>`;if(isI)d.querySelector('img').onload=()=>URL.revokeObjectURL(u);fls.appendChild(d)});fl.classList.toggle('hd',selF.length>=2);ft.textContent=selF.length===1?'Добавить ещё 1 файл':'Прикрепить фото или видео (до 2 файлов)'};
-const addF=l=>{const inc=Array.from(l);if(selF.length+inc.length>2)return alert('Макс. 2 файла');selF.push(...inc);fi.value='';rndF()};
-const delF=i=>{selF.splice(i,1);rndF()};
-const rstF=()=>{
-  f.reset();
-  rg.value='Пермский край';
-  mun.value='';munInp.value='';
-  rnVal.value='';rnInp.value='';
-  renderChips(munChips,MUN_LIST,'',pickMun);
-  rnChips.innerHTML='';
-  gpsMsg.className='gps-msg';
-  gpsBtn.querySelector('span').textContent='Определить по GPS';
-  selF=[];rndF();
-  cst.classList.remove('on');ct.required=false;
-  document.querySelectorAll('.cat').forEach((x,i)=>x.classList.toggle('on',i===0));
-  tp.value='Благоустройство';
-  btnNextReg.classList.remove('done');
-  btnNextReg.innerHTML='<span>Далее</span><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
-  ['stMun','stDist','stMedia','stDesc','stCnt','stFb','stSub'].forEach(id=>{
-    const el=document.getElementById(id);
-    if(el){el.classList.add('hd');el.classList.remove('show')}
-  });
-  setFb(true);setWay('Телефон',document.querySelector('.way'));
-  ok.style.display='none';f.style.display='flex';
-};
-fi.onchange=()=>addF(fi.files);fl.ondragover=e=>{e.preventDefault();fl.classList.add('dg')};fl.ondragleave=()=>fl.classList.remove('dg');fl.ondrop=e=>{e.preventDefault();fl.classList.remove('dg');if(e.dataTransfer.files.length)addF(e.dataTransfer.files)};
-const zipImg=f=>new Promise(res=>{if(!f.type.startsWith('image/'))return res(f);const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{URL.revokeObjectURL(u);let w=img.width,h=img.height,m=1600;if(w>m||h>m){if(w>h){h=Math.round(h*m/w);w=m}else{w=Math.round(w*m/h);h=m}}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);c.toBlob(b=>res(b?new File([b],'photo.jpg',{type:'image/jpeg'}):f),'image/jpeg',0.82)};img.onerror=()=>res(f);img.src=u});
-const toB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res({name:f.name,type:f.type,data:r.result});r.onerror=rej;r.readAsDataURL(f)});
-f.onsubmit=async e=>{
-  e.preventDefault();
-  const mVal=(mun.value||munInp.value).trim();
-  const dVal=(rnVal.value||rnInp.value).trim();
-  if(!mVal){showStep(stMun);munInp.focus();return}
-  if(!dVal){showStep(stDist);rnInp.focus();return}
-  bt.disabled=1;bt.textContent='Отправка...';
+    setCityVal(dist||`GPS: ${lat.toFixed(4)}, ${lon.toFixed(4)}`);
+    s.textContent='Готово';
+  },()=>{s.textContent='По GPS';alert('Разрешите доступ к геолокации в настройках браузера')},{enableHighAccuracy:false,timeout:10000,maximumAge:60000});
+}
+async function send(){
+  if(!nm.value.trim()||!tel.value.trim()||!ok.checked)return alert('Заполните имя, телефон и согласие');
+  sbtn.disabled=true;sbtn.textContent='Отправка...';
+  const id='PRM-'+Math.floor(1000+Math.random()*9000);
+  const payload=JSON.stringify({id,topics:[...sel].join(', '),city:city.value,name:nm.value.trim(),contact:tel.value.trim(),desc:desc.value.trim()});
   try{
-    const fs=await Promise.all(selF.map(zipImg)),files=await Promise.all(fs.map(toB64));
-    const tema=tp.value==='Своя идея'?'Своя идея: '+ct.value.trim():tp.value;
-    await fetch(SCRIPT_URL,{
-      method:'POST',mode:'no-cors',
-      headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({
-        t:tema,
-        r:rg.value,
-        rn:`${mVal}, ${dVal}`,
-        a:mVal,
-        d:ds.value,
-        c:cn.value,
-        fbStatus:needFb?'Получить':'Не получать',
-        fbWay:needFb?fbWay:'—',
-        fbContact:needFb?fbVal.value.trim():'—',
-        fzConsent:fz.checked?'Да (152-ФЗ)':'Нет',
-        files
-      })
-    });
-    f.style.display='none';ok.style.display='block';
-  }catch(err){alert('Ошибка: '+(err.message||err))}
-  finally{bt.disabled=0;bt.textContent='Предложить идею'}
-};
-</script>
-</body>
-</html>
+    const fd=new FormData();fd.append('payload',payload);
+    await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:fd});
+    oknum.textContent='Номер заявки: '+id;
+    fbox.style.display='none';okbox.style.display='block';
+  }catch(e){alert('Ошибка отправки: '+e.message);sbtn.disabled=false;sbtn.textContent='Отправить заявку юристу'}
+}
+render();
+</script></body></html>
