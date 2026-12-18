@@ -31,9 +31,23 @@ html,body{width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);colo
 @media(min-width:1024px){
   body{padding:24px 20px 110px}
   .app{border-radius:26px;box-shadow:var(--sh);min-height:auto;border:1px solid rgba(226,232,240,.8)}
+  .cover{height:152px;background:radial-gradient(circle at 82% 50%,rgba(0,184,176,.28) 0%,transparent 55%),linear-gradient(135deg,#0B1324 0%,#0F3D3E 55%,#008F88 100%);position:relative;padding:16px 18px;display:flex;justify-content:flex-end;align-items:center;overflow:visible}
+.nl-watermark{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;user-select:none;opacity:.92}
+.nl-watermark svg{width:165px;height:auto;display:block}
+.ava{width:74px;height:74px;border-radius:22px;background:linear-gradient(145deg,#14B8A6,#0F766E);color:#fff;font-weight:800;font-size:21px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;border:4px solid #fff;position:absolute;bottom:-35px;left:16px;box-shadow:0 10px 25px -5px rgba(13,148,136,.35)}
+.head{padding:44px 16px 16px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--b)}
+.head h1{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--d)}
+.loc{color:var(--m);font-size:13px;margin-top:3px;display:flex;align-items:center;gap:5px}
+.cur-tel{display:inline-flex;align-items:center;gap:6px;background:var(--pl);border:1px solid var(--pl2);color:var(--pd);padding:8px 13px;border-radius:12px;font-size:12.5px;font-weight:700;text-decoration:none;width:fit-content;transition:.15s}
+.cur-tel:hover{background:var(--pl2)}
+.layout{display:block;width:100%}.col-l,.col-r{width:100%;background:#fff}
+.col-r{border-top:8px solid var(--bg)}
+@media(min-width:1024px){
+  body{padding:24px 20px 110px}
+  .app{border-radius:26px;box-shadow:var(--sh);min-height:auto;border:1px solid rgba(226,232,240,.8)}
   .cover{height:190px;border-radius:26px 26px 0 0;padding:22px 34px}
-  .nl-svg-wrap{padding:9px 15px 8px;border-radius:16px}
-  .nl-svg-wrap svg{width:142px}
+  .nl-watermark{right:38px}
+  .nl-watermark svg{width:235px}
   .ava{width:92px;height:92px;font-size:26px;left:34px;bottom:-44px;border-radius:26px}
   .head{padding:56px 34px 22px;flex-direction:row;justify-content:space-between;align-items:flex-end}
   .head h1{font-size:27px}.loc{font-size:14.5px}
@@ -41,6 +55,7 @@ html,body{width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);colo
   .col-l,.col-r{border:1px solid var(--b);border-radius:22px;box-shadow:var(--sh);overflow:hidden}
   .col-r{border-top:1px solid var(--b);position:sticky;top:24px}
 }
+
 .sec{padding:16px}@media(min-width:1024px){.sec{padding:20px 22px}}
 .sec-t{font-size:16.5px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .step-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:var(--pl);color:var(--pd);font-size:12px;font-weight:800;margin-right:6px}
@@ -130,25 +145,26 @@ input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--p);background:#
 <div class="app">
 
 <div class="cover">
-  <div class="nl-svg-wrap" aria-label="Партия Новые люди">
+  <div class="nl-watermark" aria-hidden="true">
     <svg viewBox="0 0 360 225" fill="none" xmlns="http://w3.org">
       <defs>
         <filter id="nl-brush" x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise"/>
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
         </filter>
       </defs>
-      <text x="18" y="32" fill="#111827" font-family="'Inter',Arial,sans-serif" font-weight="800" font-size="25" letter-spacing="11">ПАРТИЯ</text>
+      <text x="18" y="32" fill="#FFFFFF" fill-opacity="0.32" font-family="'Inter',Arial,sans-serif" font-weight="800" font-size="25" letter-spacing="11">ПАРТИЯ</text>
       <g filter="url(#nl-brush)">
-        <text x="14" y="102" fill="#111827" font-family="'Inter','Arial Black',sans-serif" font-weight="900" font-size="76" letter-spacing="-2">НОВЫЕ</text>
-        <text x="46" y="182" fill="#111827" font-family="'Inter','Arial Black',sans-serif" font-weight="900" font-size="76" letter-spacing="-1">ЛЮДИ</text>
-        <path d="M 296 116 C 215 103, 22 114, 15 156 C 8 196, 118 214, 246 205 C 325 199, 353 176, 344 150 C 335 125, 255 113, 148 117" stroke="#00B8B0" stroke-width="6.5" stroke-linecap="round"/>
-        <path d="M 118 213 C 175 218, 255 214, 294 205" stroke="#00B8B0" stroke-width="4.5" stroke-linecap="round"/>
+        <text x="14" y="102" fill="#FFFFFF" fill-opacity="0.22" font-family="'Inter','Arial Black',sans-serif" font-weight="900" font-size="76" letter-spacing="-2">НОВЫЕ</text>
+        <text x="46" y="182" fill="#FFFFFF" fill-opacity="0.22" font-family="'Inter','Arial Black',sans-serif" font-weight="900" font-size="76" letter-spacing="-1">ЛЮДИ</text>
+        <path d="M 296 116 C 215 103, 22 114, 15 156 C 8 196, 118 214, 246 205 C 325 199, 353 176, 344 150 C 335 125, 255 113, 148 117" stroke="#2DD4BF" stroke-opacity="0.78" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M 118 213 C 175 218, 255 214, 294 205" stroke="#2DD4BF" stroke-opacity="0.78" stroke-width="4.5" stroke-linecap="round"/>
       </g>
     </svg>
   </div>
   <div class="ava">НПБ</div>
 </div>
+
 
 <div class="head">
   <div><h1>Новая помощь бизнесу</h1><div class="loc">Пермский край • Бесплатная юридическая и экспертная поддержка</div></div>
