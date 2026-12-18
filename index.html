@@ -15,8 +15,8 @@
   --sh-lg:0 20px 40px -12px rgba(15,23,42,.18);
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);color:var(--d);font-size:14px;padding-bottom:104px;-webkit-font-smoothing:antialiased}
-.app{width:100%;max-width:1180px;margin:0 auto;background:#fff;min-height:100vh}
+html,body{width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);color:var(--d);font-size:14px;padding-bottom:76px;-webkit-font-smoothing:antialiased}
+.app{width:100%;max-width:1180px;margin:0 auto;background:#fff}
 .cover{height:152px;background:radial-gradient(circle at 82% 50%,rgba(0,184,176,.28) 0%,transparent 55%),linear-gradient(135deg,#0B1324 0%,#0F3D3E 55%,#008F88 100%);position:relative;padding:16px 18px;display:flex;justify-content:flex-end;align-items:center;overflow:visible}
 .nl-watermark{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;user-select:none;opacity:.92}
 .nl-watermark svg{width:165px;height:auto;display:block}
@@ -29,8 +29,8 @@ html,body{width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);colo
 .layout{display:block;width:100%}.col-l,.col-r{width:100%;background:#fff}
 .col-r{border-top:8px solid var(--bg)}
 @media(min-width:1024px){
-  body{padding:24px 20px 110px}
-  .app{border-radius:26px;box-shadow:var(--sh);min-height:auto;border:1px solid rgba(226,232,240,.8)}
+  body{padding:24px 20px 104px}
+  .app{border-radius:26px;box-shadow:var(--sh);border:1px solid rgba(226,232,240,.8)}
   .cover{height:190px;border-radius:26px 26px 0 0;padding:22px 34px}
   .nl-watermark{right:38px}
   .nl-watermark svg{width:235px}
@@ -69,12 +69,14 @@ html,body{width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);colo
 .fmt-btn.act{border-color:var(--p);background:var(--pl);box-shadow:0 4px 12px rgba(0,184,176,.12)}
 .fmt-btn.act b{color:var(--pdark)}
 .addr-wrap{margin:10px 0 14px;display:none;animation:fadeIn .2s ease}.addr-wrap.show{display:block}
-.yc-wrap{padding:6px 16px 22px}@media(min-width:1024px){.yc-wrap{padding:6px 22px 22px}}
+.yc-wrap{padding:6px 16px 18px}@media(min-width:1024px){.yc-wrap{padding:6px 22px 22px}}
 .yc-card{border:1.5px solid var(--b);border-radius:18px;padding:15px;margin-bottom:12px;background:#fff;transition:.2s}
+.yc-card:last-child{margin-bottom:0}
 .yc-card:hover{border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,.04)}
 .yc-card.active{border-color:var(--p);background:linear-gradient(180deg,#fff 0%,rgba(230,249,248,.35) 100%);box-shadow:0 8px 24px rgba(0,184,176,.14)}
 .yc-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.yc-ava{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--pl),var(--pl2));color:var(--pd);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid rgba(0,184,176,.2)}
+.yc-ava{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--pl),var(--pl2));color:var(--pd);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid rgba(0,184,176,.2);overflow:hidden}
+.yc-ava img{width:100%;height:100%;object-fit:cover;display:block}
 .yc-info b{display:block;font-size:15px;font-weight:700;line-height:1.25;color:var(--d)}
 .yc-info span{font-size:12px;color:var(--m);display:flex;align-items:center;gap:5px;margin-top:2px}
 .dot-ok{width:7px;height:7px;border-radius:50%;background:#10B981;display:inline-block}
@@ -88,13 +90,12 @@ html,body{width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);colo
 .yc-slot.sel{background:var(--p);border-color:var(--p);color:#fff;box-shadow:0 4px 12px rgba(0,184,176,.35)}
 .quick-spec{width:100%;padding:10px 12px;border-radius:11px;border:1.5px dashed #5EEAD4;background:var(--pl);color:var(--pd);font-weight:700;font-size:13px;cursor:pointer;margin-top:4px;transition:.15s}
 .quick-spec:hover{background:var(--pl2)}.quick-spec.sel{background:var(--p);color:#fff;border-style:solid;border-color:var(--p)}
-.bar{position:fixed;bottom:0;left:0;right:0;width:100%;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--b);padding:11px 16px calc(11px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 -8px 25px rgba(15,23,42,.08);z-index:10}
+.bar{position:fixed;bottom:0;left:0;right:0;width:100%;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--b);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 -8px 25px rgba(15,23,42,.08);z-index:10}
 @media(min-width:1024px){
   .bar{left:50%;right:auto;transform:translateX(-50%);bottom:20px;max-width:780px;border:1px solid rgba(226,232,240,.9);border-radius:20px;padding:14px 24px;box-shadow:var(--sh-lg)}
 }
 .btn{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border:none;padding:13px 22px;border-radius:13px;font-weight:700;font-size:14.5px;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 6px 16px rgba(0,184,176,.28);transition:.18s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,184,176,.38)}.btn:active{transform:translateY(0)}.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
-
 .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:20;align-items:flex-end;justify-content:center}
 @media(min-width:1024px){.modal{align-items:center;padding:20px}}
 .box{background:#fff;width:100%;max-width:540px;border-radius:26px 26px 0 0;padding:12px 18px calc(24px + env(safe-area-inset-bottom));max-height:93vh;overflow-y:auto;animation:slideUp .24s ease}
@@ -256,7 +257,7 @@ input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--p);background:#
 </div></div>
 <script>
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz8KoxJKEodaS64pKR8ELDx77J-zXXqMwq5Ygg992I4ST4dn4wDjKfTWssxWv_sgRox/exec';
-const ADMIN_PHONE = '+7 (986) 967-06-68';
+const ADMIN_PHONE = '+7 (900) 000-00-00';
 const OFFICES = [
   'Офис №1 — г. Пермь, Центр (Ленинский р-н, адрес уточняется)',
   'Офис №2 — г. Пермь, Дзержинский р-н (адрес уточняется)',
@@ -363,9 +364,13 @@ function renderSpecs(){
     const curD = activeDate[spec];
     const daySlots = items.filter(i => i.date===curD);
     const ini = spec.split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
+    const photoObj = items.find(i => i.avatar);
+    const avaHtml = photoObj
+      ? `<img src="${photoObj.avatar}" alt="${spec}" onerror="this.parentNode.textContent='${ini}'">`
+      : ini;
     const isCardActive = pickedSlot && pickedSlot.spec===spec;
     return `<div class="yc-card ${isCardActive?'active':''}">
-      <div class="yc-top"><div class="yc-ava">${ini}</div><div class="yc-info"><b>${spec}</b><span><i class="dot-ok"></i> Бесплатная консультация • 40 мин</span></div></div>
+      <div class="yc-top"><div class="yc-ava">${avaHtml}</div><div class="yc-info"><b>${spec}</b><span><i class="dot-ok"></i> Бесплатная консультация • 40 мин</span></div></div>
       <div class="yc-dates">${dates.map(d => `<div class="yc-date ${d===curD?'act':''}" onclick="setSpecDate('${spec.replace(/'/g,"\\'")}','${d}')">${d}</div>`).join('')}</div>
       <div class="yc-times">${daySlots.map(sl => {
         const isSel = pickedSlot && pickedSlot.row===sl.row && pickedSlot.time===sl.time;
@@ -411,20 +416,51 @@ function openForm(){
   mod.style.display = 'flex';
 }
 
-function readFilesBase64(fileList){
+function compressImage(file){
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 1280;
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale);
+      c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      res({ name: file.name.replace(/\.\w+$/, '.jpg'), type: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.75) });
+    };
+    img.onerror = () => res(null);
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+async function readFilesBase64(fileList){
   const arr = Array.from(fileList).slice(0, 5);
-  return Promise.all(arr.map(file => new Promise((res, rej) => {
-    const r = new FileReader();
-    r.onload = () => res({ name: file.name, type: file.type, data: r.result });
-    r.onerror = rej;
-    r.readAsDataURL(file);
-  })));
+  const out = [];
+  for(const file of arr){
+    if(file.type.startsWith('image/')){
+      const comp = await compressImage(file);
+      if(comp) out.push(comp);
+    } else {
+      if(file.size > 4 * 1024 * 1024){
+        alert(`Файл "${file.name}" больше 4 МБ. Загрузите его на Яндекс.Диск и вставьте ссылку в поле ниже.`);
+        continue;
+      }
+      const raw = await new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res({ name: file.name, type: file.type, data: r.result });
+        r.onerror = rej;
+        r.readAsDataURL(file);
+      });
+      out.push(raw);
+    }
+  }
+  return out;
 }
 
 async function send(){
   if(!nm.value.trim() || !tel.value.trim() || !ok.checked) return alert('Укажите имя, телефон/Telegram и согласие');
   sbtn.disabled = true;
-  sbtn.textContent = 'Оформляем запись...';
+  sbtn.textContent = 'Сжимаем фото и отправляем...';
   const id = 'PRM-' + Math.floor(1000 + Math.random()*9000);
   const formatAndPlace = meetFmt==='Онлайн' ? 'Онлайн' : `Очно: ${offSel.value}`;
   const slotText = pickedSlot ? `${pickedSlot.date} ${pickedSlot.time} — ${pickedSlot.spec}` : (pickedFallbackSpec || 'Без привязки ко времени');
