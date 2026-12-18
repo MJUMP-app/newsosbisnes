@@ -17,10 +17,9 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);color:var(--d);font-size:14px;padding-bottom:104px;-webkit-font-smoothing:antialiased}
 .app{width:100%;max-width:1180px;margin:0 auto;background:#fff;min-height:100vh}
-.cover{height:146px;background:radial-gradient(circle at 88% 18%,rgba(45,212,191,.35) 0%,transparent 48%),linear-gradient(135deg,#0B1324 0%,#0F3D3E 52%,#00968F 100%);position:relative;padding:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;overflow:visible}
-.badge{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:10.5px;font-weight:700;padding:6px 11px;border-radius:99px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap;letter-spacing:.03em;transition:.2s}
-.badge:hover{background:rgba(255,255,255,.2)}
-.nl-logo{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#2DD4BF,#00B8B0);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.cover{height:152px;background:radial-gradient(circle at 88% 18%,rgba(45,212,191,.35) 0%,transparent 48%),linear-gradient(135deg,#0B1324 0%,#0F3D3E 52%,#00968F 100%);position:relative;padding:16px 18px;display:flex;justify-content:flex-start;align-items:flex-start;overflow:visible}
+.nl-svg-wrap{background:#fff;padding:7px 12px 6px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.22);display:inline-flex;align-items:center;justify-content:center}
+.nl-svg-wrap svg{width:118px;height:auto;display:block}
 .ava{width:74px;height:74px;border-radius:22px;background:linear-gradient(145deg,#14B8A6,#0F766E);color:#fff;font-weight:800;font-size:21px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;border:4px solid #fff;position:absolute;bottom:-35px;left:16px;box-shadow:0 10px 25px -5px rgba(13,148,136,.35)}
 .head{padding:44px 16px 16px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--b)}
 .head h1{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--d)}
@@ -32,7 +31,9 @@ html,body{width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);colo
 @media(min-width:1024px){
   body{padding:24px 20px 110px}
   .app{border-radius:26px;box-shadow:var(--sh);min-height:auto;border:1px solid rgba(226,232,240,.8)}
-  .cover{height:185px;border-radius:26px 26px 0 0;padding:22px 34px}
+  .cover{height:190px;border-radius:26px 26px 0 0;padding:22px 34px}
+  .nl-svg-wrap{padding:9px 15px 8px;border-radius:16px}
+  .nl-svg-wrap svg{width:142px}
   .ava{width:92px;height:92px;font-size:26px;left:34px;bottom:-44px;border-radius:26px}
   .head{padding:56px 34px 22px;flex-direction:row;justify-content:space-between;align-items:flex-end}
   .head h1{font-size:27px}.loc{font-size:14.5px}
@@ -93,7 +94,6 @@ html,body{width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);colo
 }
 .btn{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border:none;padding:13px 22px;border-radius:13px;font-weight:700;font-size:14.5px;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 6px 16px rgba(0,184,176,.28);transition:.18s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,184,176,.38)}.btn:active{transform:translateY(0)}.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
-
 .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:20;align-items:flex-end;justify-content:center}
 @media(min-width:1024px){.modal{align-items:center;padding:20px}}
 .box{background:#fff;width:100%;max-width:540px;border-radius:26px 26px 0 0;padding:12px 18px calc(24px + env(safe-area-inset-bottom));max-height:93vh;overflow-y:auto;animation:slideUp .24s ease}
@@ -130,8 +130,23 @@ input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--p);background:#
 <div class="app">
 
 <div class="cover">
-  <span class="badge"><span class="nl-logo"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V5l7 7 7-7v14"/></svg></span>НОВЫЕ ЛЮДИ • ПРИЕМНАЯ ГД</span>
-  <a class="badge" id="top-tel" href="tel:+79000000000">Куратор</a>
+  <div class="nl-svg-wrap" aria-label="Партия Новые люди">
+    <svg viewBox="0 0 360 225" fill="none" xmlns="http://w3.org">
+      <defs>
+        <filter id="nl-brush" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+      <text x="18" y="32" fill="#111827" font-family="'Inter',Arial,sans-serif" font-weight="800" font-size="25" letter-spacing="11">ПАРТИЯ</text>
+      <g filter="url(#nl-brush)">
+        <text x="14" y="102" fill="#111827" font-family="'Inter','Arial Black',sans-serif" font-weight="900" font-size="76" letter-spacing="-2">НОВЫЕ</text>
+        <text x="46" y="182" fill="#111827" font-family="'Inter','Arial Black',sans-serif" font-weight="900" font-size="76" letter-spacing="-1">ЛЮДИ</text>
+        <path d="M 296 116 C 215 103, 22 114, 15 156 C 8 196, 118 214, 246 205 C 325 199, 353 176, 344 150 C 335 125, 255 113, 148 117" stroke="#00B8B0" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M 118 213 C 175 218, 255 214, 294 205" stroke="#00B8B0" stroke-width="4.5" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
   <div class="ava">НПБ</div>
 </div>
 
@@ -240,7 +255,7 @@ input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--p);background:#
 </div></div>
 <script>
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz8KoxJKEodaS64pKR8ELDx77J-zXXqMwq5Ygg992I4ST4dn4wDjKfTWssxWv_sgRox/exec';
-const ADMIN_PHONE = '+7 (900) 000-00-00';
+const ADMIN_PHONE = '+7 (986) 967-06-68';
 const OFFICES = [
   'Офис №1 — г. Пермь, Центр (Ленинский р-н, адрес уточняется)',
   'Офис №2 — г. Пермь, Дзержинский р-н (адрес уточняется)',
@@ -261,8 +276,6 @@ const data = [
   {c:'Господдержка',t:'Подбор субсидий, грантов и льгот края',d:'Региональные и федеральные меры МСП'}
 ];
 
-document.getElementById('top-tel').textContent = 'Куратор: ' + ADMIN_PHONE;
-document.getElementById('top-tel').href = 'tel:' + ADMIN_PHONE.replace(/[^+\d]/g,'');
 document.getElementById('head-tel').textContent = 'Помощь с записью: ' + ADMIN_PHONE;
 document.getElementById('head-tel').href = 'tel:' + ADMIN_PHONE.replace(/[^+\d]/g,'');
 document.getElementById('ok-contact').textContent = 'Единый номер координатора записи: ' + ADMIN_PHONE;
