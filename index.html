@@ -17,11 +17,29 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);color:var(--d);font-size:14px;padding-bottom:76px;-webkit-font-smoothing:antialiased}
 .app{width:100%;max-width:1180px;margin:0 auto;background:#fff}
-.cover{height:152px;background:radial-gradient(circle at 82% 50%,rgba(0,184,176,.28) 0%,transparent 55%),linear-gradient(135deg,#0B1324 0%,#0F3D3E 55%,#008F88 100%);position:relative;padding:16px 18px;display:flex;justify-content:flex-end;align-items:center;overflow:visible}
-.nl-watermark{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;user-select:none;opacity:.92}
-.nl-watermark svg{width:165px;height:auto;display:block}
-.ava{width:74px;height:74px;border-radius:22px;background:linear-gradient(145deg,#14B8A6,#0F766E);color:#fff;font-weight:800;font-size:21px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;border:4px solid #fff;position:absolute;bottom:-35px;left:16px;box-shadow:0 10px 25px -5px rgba(13,148,136,.35)}
-.head{padding:44px 16px 16px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--b)}
+
+/* БАННЕР-СЛАЙДЕР */
+.cover{height:164px;background:radial-gradient(circle at 82% 50%,rgba(0,184,176,.28) 0%,transparent 55%),linear-gradient(135deg,#0B1324 0%,#0F3D3E 55%,#008F88 100%);position:relative;padding:16px 18px;display:flex;align-items:center;overflow:visible}
+.banner-slides{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.banner-slide{position:absolute;inset:0;opacity:0;transition:opacity .65s ease;pointer-events:none}
+.banner-slide.act{opacity:1}
+.banner-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.banner-slide::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,19,36,.82) 0%,rgba(11,19,36,.38) 55%,rgba(11,19,36,.15) 100%)}
+
+/* ИНДИКАТОР 3 ТОЧКИ */
+.banner-dots{position:absolute;bottom:12px;right:18px;z-index:4;display:flex;gap:7px;align-items:center}
+.banner-dot{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.45);border:none;padding:0;cursor:pointer;transition:all .25s ease}
+.banner-dot.act{width:22px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+
+/* ЛОГОТИП НОВЫЕ ЛЮДИ (СДВИНУТ ВЛЕВО) */
+.nl-watermark{position:absolute;left:18px;top:16px;z-index:3;pointer-events:none;user-select:none;opacity:.95}
+.nl-watermark svg{width:118px;height:auto;display:block}
+
+/* ЛОГОТИП НПБ (ЧЕРЕЗ ССЫЛКУ) */
+.ava{width:76px;height:76px;border-radius:22px;background:#fff;color:#0F766E;font-weight:800;font-size:21px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;border:4px solid #fff;position:absolute;bottom:-36px;left:16px;z-index:5;box-shadow:0 10px 25px -5px rgba(13,148,136,.35);overflow:hidden}
+.ava img{width:100%;height:100%;object-fit:cover;display:block}
+
+.head{padding:46px 16px 16px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--b)}
 .head h1{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--d)}
 .loc{color:var(--m);font-size:13px;margin-top:3px;display:flex;align-items:center;gap:5px}
 .cur-tel{display:inline-flex;align-items:center;gap:6px;background:var(--pl);border:1px solid var(--pl2);color:var(--pd);padding:8px 13px;border-radius:12px;font-size:12.5px;font-weight:700;text-decoration:none;width:fit-content;transition:.15s}
@@ -31,11 +49,12 @@ html,body{width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);colo
 @media(min-width:1024px){
   body{padding:24px 20px 104px}
   .app{border-radius:26px;box-shadow:var(--sh);border:1px solid rgba(226,232,240,.8)}
-  .cover{height:190px;border-radius:26px 26px 0 0;padding:22px 34px}
-  .nl-watermark{right:38px}
-  .nl-watermark svg{width:235px}
-  .ava{width:92px;height:92px;font-size:26px;left:34px;bottom:-44px;border-radius:26px}
-  .head{padding:56px 34px 22px;flex-direction:row;justify-content:space-between;align-items:flex-end}
+  .cover{height:205px;border-radius:26px 26px 0 0;padding:22px 34px}
+  .nl-watermark{left:34px;top:22px}
+  .nl-watermark svg{width:155px}
+  .banner-dots{bottom:16px;right:34px}
+  .ava{width:94px;height:94px;font-size:26px;left:34px;bottom:-45px;border-radius:26px}
+  .head{padding:58px 34px 22px;flex-direction:row;justify-content:space-between;align-items:flex-end}
   .head h1{font-size:27px}.loc{font-size:14.5px}
   .layout{display:grid;grid-template-columns:1.32fr 1fr;gap:26px;padding:26px 34px 34px;align-items:start}
   .col-l,.col-r{border:1px solid var(--b);border-radius:22px;box-shadow:var(--sh);overflow:hidden}
@@ -47,16 +66,30 @@ html,body{width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);colo
 .srch{position:relative;margin-bottom:12px}.srch input{width:100%;padding:11px 14px 11px 38px;border:1.5px solid var(--b);border-radius:13px;font-size:15px;outline:none;background:#F8FAFC;transition:.15s}
 .srch input:focus{border-color:var(--p);background:#fff;box-shadow:0 0 0 3px rgba(0,184,176,.12)}
 .srch svg{position:absolute;left:12px;top:13px;width:17px;height:17px;stroke:var(--m);fill:none;stroke-width:2}
-.tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-@media(min-width:1024px){.tabs{flex-wrap:wrap}}
-.tab{padding:7px 13px;border-radius:10px;background:#F1F5F9;color:var(--t2);font-weight:600;font-size:12.5px;white-space:nowrap;cursor:pointer;flex-shrink:0;transition:.15s}
+
+/* КНОПКИ ФИЛЬТРОВ С ВЫСТУПАЮЩИМИ КАРТИНКАМИ */
+.tabs{display:flex;gap:12px;overflow-x:auto;padding:8px 10px 6px 2px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+@media(min-width:1024px){.tabs{flex-wrap:wrap;gap:14px}}
+.tab{position:relative;padding:8px 14px;border-radius:11px;background:#F1F5F9;color:var(--t2);font-weight:600;font-size:12.5px;white-space:nowrap;cursor:pointer;flex-shrink:0;transition:.15s;overflow:visible;display:inline-flex;align-items:center}
+.tab.has-img{padding-right:34px}
+.tab-pop-img{position:absolute;right:-7px;top:50%;transform:translateY(-54%) rotate(6deg);width:34px;height:34px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(15,23,42,.16));transition:transform .2s ease}
+.tab:hover .tab-pop-img{transform:translateY(-58%) rotate(10deg) scale(1.06)}
 .tab:hover{background:#E2E8F0}.tab.act{background:var(--d);color:#fff}
+
+/* КАРТОЧКИ УСЛУГ С ИКОНКОЙ СЛЕВА И КРУГЛЫМИ ЛОГОТИПАМИ */
 .grp-t{font-size:11px;font-weight:800;padding:14px 16px 6px;color:var(--m);text-transform:uppercase;letter-spacing:.06em;background:#FAFBFD;border-top:1px solid #F1F5F9}
 .item{padding:14px 16px;border-bottom:1px solid #F1F5F9;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;transition:.15s}
 .item:last-child{border-bottom:none}.item:hover{background:#F8FAFC}
 .item.sel{background:linear-gradient(90deg,rgba(230,249,248,.65),rgba(230,249,248,.2))}
+.item-left{display:flex;align-items:flex-start;gap:12px;min-width:0;flex:1}
+.item-icon{width:42px;height:42px;border-radius:12px;background:#F1F5F9;border:1px solid var(--b);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.item-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.item-body{min-width:0;flex:1}
 .item b{display:block;font-size:14.5px;font-weight:700;line-height:1.3;margin-bottom:3px;color:var(--d)}
 .item span{display:block;font-size:12.5px;color:var(--m);line-height:1.35}
+.item-logos{display:flex;align-items:center;gap:6px;margin-top:7px}
+.item-logo-circle{width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid var(--b);box-shadow:0 2px 5px rgba(15,23,42,.08);overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.item-logo-circle img{width:100%;height:100%;object-fit:cover;display:block}
 .chk{width:23px;height:23px;border:2px solid #CBD5E1;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:.15s;background:#fff}
 .item.sel .chk{background:var(--p);border-color:var(--p);box-shadow:0 3px 8px rgba(0,184,176,.3)}
 .chk svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:3;display:none}.item.sel .chk svg{display:block}
@@ -132,6 +165,9 @@ input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--p);background:#
 <div class="app">
 
 <div class="cover">
+  <div class="banner-slides" id="banner-slides"></div>
+  <div class="banner-dots" id="banner-dots"></div>
+
   <div class="nl-watermark" aria-hidden="true">
     <svg viewBox="0 0 360 225" fill="none" xmlns="http://w3.org">
       <defs>
@@ -140,16 +176,17 @@ input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--p);background:#
           <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
         </filter>
       </defs>
-      <text x="18" y="32" fill="#FFFFFF" fill-opacity="0.32" font-family="'Inter',Arial,sans-serif" font-weight="800" font-size="25" letter-spacing="11">ПАРТИЯ</text>
+      <text x="18" y="32" fill="#FFFFFF" fill-opacity="0.38" font-family="'Inter',Arial,sans-serif" font-weight="800" font-size="25" letter-spacing="11">ПАРТИЯ</text>
       <g filter="url(#nl-brush)">
-        <text x="14" y="102" fill="#FFFFFF" fill-opacity="0.22" font-family="'Inter','Arial Black',sans-serif" font-weight="900" font-size="76" letter-spacing="-2">НОВЫЕ</text>
-        <text x="46" y="182" fill="#FFFFFF" fill-opacity="0.22" font-family="'Inter','Arial Black',sans-serif" font-weight="900" font-size="76" letter-spacing="-1">ЛЮДИ</text>
-        <path d="M 296 116 C 215 103, 22 114, 15 156 C 8 196, 118 214, 246 205 C 325 199, 353 176, 344 150 C 335 125, 255 113, 148 117" stroke="#2DD4BF" stroke-opacity="0.78" stroke-width="6.5" stroke-linecap="round"/>
-        <path d="M 118 213 C 175 218, 255 214, 294 205" stroke="#2DD4BF" stroke-opacity="0.78" stroke-width="4.5" stroke-linecap="round"/>
+        <text x="14" y="102" fill="#FFFFFF" fill-opacity="0.28" font-family="'Inter','Arial Black',sans-serif" font-weight="900" font-size="76" letter-spacing="-2">НОВЫЕ</text>
+        <text x="46" y="182" fill="#FFFFFF" fill-opacity="0.28" font-family="'Inter','Arial Black',sans-serif" font-weight="900" font-size="76" letter-spacing="-1">ЛЮДИ</text>
+        <path d="M 296 116 C 215 103, 22 114, 15 156 C 8 196, 118 214, 246 205 C 325 199, 353 176, 344 150 C 335 125, 255 113, 148 117" stroke="#2DD4BF" stroke-opacity="0.85" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M 118 213 C 175 218, 255 214, 294 205" stroke="#2DD4BF" stroke-opacity="0.85" stroke-width="4.5" stroke-linecap="round"/>
       </g>
     </svg>
   </div>
-  <div class="ava">НПБ</div>
+
+  <div class="ava" id="npb-ava">НПБ</div>
 </div>
 
 <div class="head">
@@ -255,9 +292,30 @@ input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--p);background:#
     <button class="btn" style="width:100%" onclick="location.reload()">Готово</button>
   </div>
 </div></div>
+
 <script>
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz8KoxJKEodaS64pKR8ELDx77J-zXXqMwq5Ygg992I4ST4dn4wDjKfTWssxWv_sgRox/exec';
 const ADMIN_PHONE = '+7 (960) 395-20-21';
+
+/* === 1. ССЫЛКА НА ЛОГОТИП НПБ === */
+const NPB_LOGO_URL = 'https://example.com';
+
+/* === 2. 3 ФОТО ДЛЯ БАННЕРА (СЛАЙДЕРА) === */
+const BANNER_IMAGES = [
+  'https://avatars.mds.yandex.net/get-altay/17632979/2a000001a28c3f33127c5e2ec86a6602a46c/M',
+  'https://avatars.mds.yandex.net/get-altay/21980547/2a000001a28c3fef49d45cfa066533b09a83/M',
+  'https://avatars.mds.yandex.net/get-altay/21603859/2a000001a28c40716303f077549527cf1399/M'
+];
+
+/* === 3. ВЫСТУПАЮЩИЕ КАРТИНКИ НА КНОПКАХ ФИЛЬТРОВ === */
+const TAB_IMAGES = {
+  'Налоги и проверки': 'https://i.postimg.cc/FsmNVq3t/Magic-Eraser-261219-080353.png',
+  'Маркетплейсы': 'https://i.postimg.cc/mkjqwdfC/Magic-Eraser-261219-080622.png',
+  'Банки и 115-ФЗ': 'https://i.postimg.cc/2y0cvVhM/Magic-Eraser-261219-080806.png',
+  'Аренда и НТО': 'https://i.postimg.cc/pXDQg9mm/Magic-Eraser-261219-081350.png',
+  'Господдержка': 'https://i.postimg.cc/W15Zv0Tz/Magic-Eraser-261219-081555.png'
+};
+
 const OFFICES = [
   'Офис №1 — г. Пермь, Центр (Ленинский р-н, адрес уточняется)',
   'Офис №2 — г. Пермь, Дзержинский р-н (адрес уточняется)',
@@ -269,14 +327,93 @@ const FALLBACK_SPECS = [
   { name: 'Юрист по маркетплейсам и 115-ФЗ', role: 'Wildberries, Ozon, разблокировка счетов' },
   { name: 'Специалист по аренде, земле и субсидиям', role: 'НТО, муниципальная аренда, гранты МСП' }
 ];
+
+/* === 4. КАРТОЧКИ УСЛУГ: icon (слева) + logos (круглые логотипы под описанием) === */
 const data = [
-  {c:'Налоги и проверки',t:'Оспаривание штрафов и предписаний КНД',d:'Разбор актов проверок, подготовка возражений'},
-  {c:'Налоги и проверки',t:'Споры с ФНС и блокировка операций',d:'Помощь при доначислениях и требованиях налоговой'},
-  {c:'Маркетплейсы',t:'Необоснованные штрафы Wildberries / Ozon',d:'Анализ удержаний, подготовка претензий'},
-  {c:'Банки и 115-ФЗ',t:'Блокировка расчетного счета по 115-ФЗ',d:'Сбор пояснений для комплаенса банка'},
-  {c:'Аренда и НТО',t:'Споры по муниципальной аренде и земле',d:'Снижение ставок, продление договоров'},
-  {c:'Господдержка',t:'Подбор субсидий, грантов и льгот края',d:'Региональные и федеральные меры МСП'}
+  {
+    c:'Налоги и проверки',
+    t:'Оспаривание штрафов и предписаний КНД',
+    d:'Разбор актов проверок, подготовка возражений',
+    icon:'https://i.postimg.cc/sXntr6xt/Magic-Eraser-261219-074608.png',
+    logos:[]
+  },
+  {
+    c:'Налоги и проверки',
+    t:'Споры с ФНС и блокировка операций',
+    d:'Помощь при доначислениях и требованиях налоговой',
+    icon:'https://i.postimg.cc/nzLP04Tx/Magic-Eraser-261219-074801.png',
+    logos:['https://avatars.mds.yandex.net/get-altay/20934849/2a000001a28c37c01f6e065c58c7184e6db7/M']
+  },
+  {
+    c:'Маркетплейсы',
+    t:'Необоснованные штрафы Wildberries / Ozon',
+    d:'Анализ удержаний, подготовка претензий',
+    icon:'https://i.postimg.cc/zBV1VZs3/Magic-Eraser-261219-074956.png',
+    logos:[
+      'https://avatars.mds.yandex.net/get-altay/22096510/2a000001a28c362985d217b0e194f525d43f/M',
+      'https://avatars.mds.yandex.net/get-altay/22000884/2a000001a28c368f51aa1a2a71d308afbaab/M',
+      'https://avatars.mds.yandex.net/get-altay/22058774/2a000001a28c375f0cc5e9ac7e573d1f648e/M'
+    ]
+  },
+  {
+    c:'Банки и 115-ФЗ',
+    t:'Блокировка расчетного счета по 115-ФЗ',
+    d:'Сбор пояснений для комплаенса банка',
+    icon:'https://i.postimg.cc/sfTZkpcW/Magic-Eraser-261219-075638.png',
+    logos:[]
+  },
+  {
+    c:'Аренда и НТО',
+    t:'Споры по муниципальной аренде и земле',
+    d:'Снижение ставок, продление договоров',
+    icon:'https://i.postimg.cc/kGLMnXGY/Magic-Eraser-261219-075804.png',
+    logos:[]
+  },
+  {
+    c:'Господдержка',
+    t:'Подбор субсидий, грантов и льгот края',
+    d:'Региональные и федеральные меры МСП',
+    icon:'https://i.postimg.cc/ydtWNTbC/Magic-Eraser-261219-075938.png',
+    logos:[]
+  }
 ];
+/* === ИНИЦИАЛИЗАЦИЯ ЛОГОТИПА НПБ === */
+if(NPB_LOGO_URL){
+  const avaEl = document.getElementById('npb-ava');
+  avaEl.innerHTML = `<img src="${NPB_LOGO_URL}" alt="НПБ" onerror="this.parentNode.textContent='НПБ'">`;
+}
+
+/* === СЛАЙДЕР БАННЕРА (3 ФОТО + 3 ТОЧКИ) === */
+let slideIdx = 0, slideTimer = null;
+const slidesWrap = document.getElementById('banner-slides');
+const dotsWrap = document.getElementById('banner-dots');
+
+function initBanner(){
+  if(!BANNER_IMAGES.length) return;
+  slidesWrap.innerHTML = BANNER_IMAGES.map((src, i) =>
+    `<div class="banner-slide ${i===0?'act':''}"><img src="${src}" alt="Слайд ${i+1}"></div>`
+  ).join('');
+  dotsWrap.innerHTML = BANNER_IMAGES.map((_, i) =>
+    `<button type="button" class="banner-dot ${i===0?'act':''}" aria-label="Слайд ${i+1}" onclick="goSlide(${i})"></button>`
+  ).join('');
+  startBannerTimer();
+}
+
+function goSlide(n){
+  const slides = document.querySelectorAll('.banner-slide');
+  const dots = document.querySelectorAll('.banner-dot');
+  if(!slides.length) return;
+  slideIdx = (n + slides.length) % slides.length;
+  slides.forEach((el, i) => el.classList.toggle('act', i === slideIdx));
+  dots.forEach((el, i) => el.classList.toggle('act', i === slideIdx));
+  startBannerTimer();
+}
+
+function startBannerTimer(){
+  clearInterval(slideTimer);
+  slideTimer = setInterval(() => goSlide(slideIdx + 1), 4500);
+}
+initBanner();
 
 document.getElementById('head-tel').textContent = 'Помощь с записью: ' + ADMIN_PHONE;
 document.getElementById('head-tel').href = 'tel:' + ADMIN_PHONE.replace(/[^+\d]/g,'');
@@ -288,7 +425,14 @@ offSel.onchange = updateBar;
 
 let cur = 'Все', sel = new Set(), meetFmt = 'Онлайн', allSlots = [], activeDate = {}, pickedSlot = null, pickedFallbackSpec = '';
 const cats = ['Все', ...new Set(data.map(x => x.c))];
-tabs.innerHTML = cats.map(c => `<div class="tab ${c===cur?'act':''}" onclick="cur='${c}';render()">${c}</div>`).join('');
+
+/* === РЕНДЕР КНОПОК ФИЛЬТРОВ С ВЫСТУПАЮЩИМИ КАРТИНКАМИ === */
+tabs.innerHTML = cats.map(c => {
+  const imgUrl = TAB_IMAGES[c];
+  const imgTag = imgUrl ? `<img class="tab-pop-img" src="${imgUrl}" alt="" onerror="this.style.display='none'">` : '';
+  return `<div class="tab ${imgUrl?'has-img':''} ${c===cur?'act':''}" data-cat="${c}" onclick="cur='${c}';render()">${c}${imgTag}</div>`;
+}).join('');
+
 function setFmt(f){
   meetFmt = f;
   document.getElementById('fmt-online').classList.toggle('act', f==='Онлайн');
@@ -298,11 +442,29 @@ function setFmt(f){
 }
 
 function render(){
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('act', t.textContent===cur));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('act', t.dataset.cat===cur));
   const v = q.value.toLowerCase();
   const f = data.filter(x => (cur==='Все' || x.c===cur) && (x.t.toLowerCase().includes(v) || x.d.toLowerCase().includes(v)));
   const g = [...new Set(f.map(x => x.c))];
-  list.innerHTML = g.map(gr => `<div class="grp-t">${gr}</div>` + f.filter(x => x.c===gr).map(x => `<div class="item ${sel.has(x.t)?'sel':''}" onclick="tog('${x.t}')"><div><b>${x.t}</b><span>${x.d}</span></div><div class="chk"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div></div>`).join('')).join('');
+  list.innerHTML = g.map(gr => `<div class="grp-t">${gr}</div>` + f.filter(x => x.c===gr).map(x => {
+    const iconHtml = x.icon
+      ? `<div class="item-icon"><img src="${x.icon}" alt="" onerror="this.parentNode.style.display='none'"></div>`
+      : '';
+    const logosHtml = (x.logos && x.logos.length)
+      ? `<div class="item-logos">${x.logos.map(l => `<div class="item-logo-circle"><img src="${l}" alt="" onerror="this.parentNode.style.display='none'"></div>`).join('')}</div>`
+      : '';
+    return `<div class="item ${sel.has(x.t)?'sel':''}" onclick="tog('${x.t}')">
+      <div class="item-left">
+        ${iconHtml}
+        <div class="item-body">
+          <b>${x.t}</b>
+          <span>${x.d}</span>
+          ${logosHtml}
+        </div>
+      </div>
+      <div class="chk"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+    </div>`;
+  }).join('')).join('');
 }
 
 function tog(t){
@@ -322,7 +484,6 @@ function updateBar(){
     document.getElementById('bar-slot').textContent = 'Выберите специалиста или удобное время';
   }
 }
-
 async function loadSlots(){
   try{
     const r = await fetch(SCRIPT_URL + '?t=' + Date.now());
@@ -398,6 +559,7 @@ function pickFallback(name){
   renderSpecs();
   updateBar();
 }
+
 function showFileNames(){
   const fl = document.getElementById('files').files;
   const box = document.getElementById('file-list');
