@@ -129,36 +129,58 @@ html,body{width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);colo
 }
 .btn{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border:none;padding:13px 22px;border-radius:13px;font-weight:700;font-size:14.5px;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 6px 16px rgba(0,184,176,.28);transition:.18s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,184,176,.38)}.btn:active{transform:translateY(0)}.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
-.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:20;align-items:flex-end;justify-content:center}
+.modal{display:none;position:fixed;inset:0;background:rgba(11,19,36,.68);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:20;align-items:flex-end;justify-content:center}
 @media(min-width:1024px){.modal{align-items:center;padding:20px}}
-.box{background:#fff;width:100%;max-width:540px;border-radius:26px 26px 0 0;padding:12px 18px calc(24px + env(safe-area-inset-bottom));max-height:93vh;overflow-y:auto;animation:slideUp .24s ease}
-@media(min-width:1024px){.box{border-radius:24px;padding:24px 28px;box-shadow:var(--sh-lg)}}
-.sheet-handle{width:38px;height:4px;background:#CBD5E1;border-radius:99px;margin:0 auto 12px}@media(min-width:1024px){.sheet-handle{display:none}}
-.m-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.m-head h3{font-size:19px;font-weight:800;letter-spacing:-.02em}
-.m-close{width:32px;height:32px;border-radius:50%;background:#F1F5F9;border:none;color:var(--t2);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.summary-card{background:linear-gradient(135deg,#F0FDFA,#E6F9F8);border:1px solid #99F6E4;border-radius:15px;padding:12px 14px;margin-bottom:14px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--pdark);line-height:1.4}
+.box{background:#fff;width:100%;max-width:580px;border-radius:26px 26px 0 0;padding:0 0 calc(24px + env(safe-area-inset-bottom));max-height:94vh;overflow-y:auto;animation:slideUp .24s ease;border:1px solid rgba(226,232,240,.9)}
+@media(min-width:1024px){.box{border-radius:24px;padding:0 0 26px;box-shadow:var(--sh-lg)}}
+
+/* Фирменная шапка модального окна */
+.m-banner{background:radial-gradient(circle at 85% 20%,rgba(0,184,176,.32) 0%,transparent 60%),linear-gradient(135deg,#0B1324 0%,#0F3D3E 60%,#008F88 100%);padding:12px 20px 18px;color:#fff;position:sticky;top:0;z-index:5}
+@media(min-width:1024px){.m-banner{padding:20px 26px}}
+.sheet-handle{width:38px;height:4px;background:rgba(255,255,255,.35);border-radius:99px;margin:0 auto 10px}@media(min-width:1024px){.sheet-handle{display:none}}
+.m-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.m-head h3{font-size:19px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.m-sub{font-size:12px;color:rgba(255,255,255,.78);margin-top:2px}
+.m-close{width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;flex-shrink:0}
+.m-close:hover{background:rgba(255,255,255,.24)}
+
+.m-body{padding:16px 18px 0}@media(min-width:1024px){.m-body{padding:20px 26px 0}}
+
+/* Карточка сводки */
+.summary-card{background:linear-gradient(135deg,#F0FDFA 0%,#E6F9F8 100%);border:1.5px solid #99F6E4;border-radius:16px;padding:13px 15px;margin-bottom:14px;display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:var(--pdark);line-height:1.4}
+.sum-row{display:flex;align-items:flex-start;gap:8px}
+.sum-dot{width:6px;height:6px;border-radius:50%;background:var(--p);margin-top:6px;flex-shrink:0}
+
 .f-grid{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:560px){.f-grid{grid-template-columns:1fr 1fr}}
 label.lbl{display:block;font-size:12px;font-weight:700;color:var(--t2);margin:10px 0 5px}
-input.f,select.f,textarea.f{width:100%;padding:11px 13px;border:1.5px solid var(--b);border-radius:12px;font-size:15px;outline:none;background:#F8FAFC;color:var(--d);transition:.15s}
-input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--p);background:#fff;box-shadow:0 0 0 3px rgba(0,184,176,.12)}
-.opt-card{background:#F8FAFC;border:1.5px solid var(--b);border-radius:16px;padding:14px;margin-top:14px}
-.opt-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.opt-badge{font-size:10.5px;font-weight:700;background:#E2E8F0;color:var(--t2);padding:3px 8px;border-radius:99px}
-.opt-tip{font-size:12px;color:var(--pdark);background:#CCFBF1;padding:9px 11px;border-radius:10px;margin-bottom:10px;line-height:1.4}
-.drop-zone{border:1.5px dashed #94A3B8;border-radius:12px;padding:14px;text-align:center;background:#fff;cursor:pointer;transition:.15s;display:block;margin-top:4px}
+input.f,select.f,textarea.f{width:100%;padding:11px 13px;border:1.5px solid var(--b);border-radius:12px;font-size:14.5px;outline:none;background:#F8FAFC;color:var(--d);transition:.15s}
+input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--p);background:#fff;box-shadow:0 0 0 3.5px rgba(0,184,176,.14)}
+
+/* Увеличенный и стилизованный блок "Необязательно" */
+.opt-card{background:linear-gradient(180deg,#F8FAFC 0%,#F1F5F9 100%);border:1.5px solid #CBD5E1;border-radius:18px;padding:16px;margin-top:16px}
+.opt-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.opt-title{display:flex;align-items:center;gap:7px;font-weight:800;font-size:14px;color:var(--d)}
+.opt-badge{font-size:11px;font-weight:700;background:#fff;border:1px solid var(--b);color:var(--pd);padding:3px 10px;border-radius:99px}
+.opt-tip{font-size:12px;color:var(--pdark);background:#CCFBF1;border:1px solid #99F6E4;padding:10px 12px;border-radius:12px;margin-bottom:12px;line-height:1.45}
+textarea.f-big{min-height:118px;background:#fff;line-height:1.45;resize:vertical;padding:12px 14px}
+
+.drop-zone{border:1.5px dashed #5EEAD4;border-radius:14px;padding:16px;text-align:center;background:#fff;cursor:pointer;transition:.15s;display:block;margin-top:4px}
 .drop-zone:hover{border-color:var(--p);background:var(--pl)}
-.drop-zone b{display:block;font-size:13px;color:var(--pd);margin-bottom:2px}
+.drop-zone b{display:block;font-size:13.5px;color:var(--pd);margin-bottom:3px}
 .drop-zone span{font-size:11.5px;color:var(--m)}
-#file-list{font-size:12px;color:var(--pd);font-weight:600;margin-top:6px}
-.tgl-row{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;background:#fff;border:1px solid var(--b);border-radius:12px;cursor:pointer}
+#file-list{font-size:12px;color:var(--pd);font-weight:700;margin-top:6px}
+
+.tgl-row{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 13px;background:#fff;border:1.5px solid var(--b);border-radius:13px;cursor:pointer;transition:.15s}
+.tgl-row:hover{border-color:#CBD5E1}
 .tgl-row input{width:18px;height:18px;accent-color:var(--p);flex-shrink:0}
 .tgl-row span{font-size:12.5px;font-weight:600;color:var(--d);line-height:1.35}
-.ok-box{display:none;text-align:center;padding:20px 8px 10px}
-.ok-ic{width:68px;height:68px;border-radius:22px;background:linear-gradient(135deg,var(--pl),var(--pl2));color:var(--pd);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 8px 20px rgba(0,184,176,.2)}
+
+.ok-box{display:none;text-align:center;padding:28px 20px 14px}
+.ok-ic{width:72px;height:72px;border-radius:24px;background:linear-gradient(135deg,var(--pl),var(--pl2));color:var(--pd);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 8px 20px rgba(0,184,176,.2)}
 .ok-num{display:inline-block;background:#F1F5F9;border:1px solid var(--b);color:var(--d);font-weight:800;font-size:15px;padding:7px 16px;border-radius:11px;margin:10px 0 12px;letter-spacing:.03em}
 @keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
 </style>
 </head>
 <body>
@@ -243,52 +265,65 @@ input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--p);background:#
   <button class="btn" onclick="openForm()">Записаться</button>
 </div>
 <div class="modal" id="mod" onclick="if(event.target===this)this.style.display='none'"><div class="box">
-  <div class="sheet-handle"></div>
   <div id="fbox">
-    <div class="m-head">
-      <h3>Подтверждение записи</h3>
-      <button class="m-close" onclick="mod.style.display='none'">×</button>
-    </div>
-    <div class="summary-card" id="chosen"></div>
-
-    <div class="f-grid">
-      <div><label class="lbl">Ваше имя *</label><input class="f" id="nm" placeholder="Иван Петров"></div>
-      <div><label class="lbl">Телефон или Telegram *</label><input class="f" id="tel" placeholder="+7 (900) 000-00-00"></div>
-    </div>
-
-    <label class="lbl">Город / округ Пермского края</label>
-    <select class="f" id="city"><option>г. Пермь</option><option>г. Березники</option><option>г. Соликамск</option><option>г. Чайковский</option><option>г. Кунгур</option><option>г. Лысьва</option><option>Другой округ края</option></select>
-
-    <div class="opt-card">
-      <div class="opt-head">
-        <span style="font-weight:800;font-size:13px;color:var(--d)">Описание и документы</span>
-        <span class="opt-badge">Необязательно</span>
+    <div class="m-banner">
+      <div class="sheet-handle"></div>
+      <div class="m-head">
+        <div>
+          <h3>Подтверждение записи</h3>
+          <div class="m-sub">Новая помощь бизнесу • Пермский край</div>
+        </div>
+        <button class="m-close" onclick="mod.style.display='none'">×</button>
       </div>
-      <div class="opt-tip">Рекомендация: предварительные материалы сделают первую встречу продуктивнее. Но вы можете пропустить этот шаг и просто забронировать время.</div>
-      <textarea class="f" id="desc" style="height:68px;background:#fff" placeholder="Кратко опишите ситуацию (можно оставить пустым)..."></textarea>
-
-      <label class="lbl" style="margin-top:12px">Файлы / фото документов (до 5 штук)</label>
-      <label class="drop-zone">
-        <b>+ Нажмите, чтобы прикрепить файлы</b>
-        <span>PDF, DOC, JPG, PNG • Загрузятся в защищенную папку</span>
-        <input type="file" id="files" multiple style="display:none" onchange="showFileNames()">
-      </label>
-      <div id="file-list"></div>
-
-      <label class="lbl" style="margin-top:12px">Ссылка на Яндекс.Диск / облако (для больших объемов)</label>
-      <input class="f" id="cloud" style="background:#fff" placeholder="https://yandex.ru...">
-
-      <label class="tgl-row">
-        <input type="checkbox" id="moreDocs">
-        <span>У меня больше материалов — свяжитесь со мной, чтобы подсказать, куда отправить остальные документы</span>
-      </label>
     </div>
 
-    <label style="display:flex;gap:8px;font-size:12px;color:var(--m);margin:14px 0;align-items:center;cursor:pointer">
-      <input type="checkbox" id="ok" checked style="width:16px;height:16px;accent-color:var(--p)">
-      <span>Согласен на обработку персональных данных (152-ФЗ)</span>
-    </label>
-    <button class="btn" id="sbtn" style="width:100%;padding:14px" onclick="send()">Записаться на консультацию</button>
+    <div class="m-body">
+      <div class="summary-card" id="chosen"></div>
+
+      <div class="f-grid">
+        <div><label class="lbl">Ваше имя *</label><input class="f" id="nm" placeholder="Иван Петров"></div>
+        <div><label class="lbl">Телефон или Telegram *</label><input class="f" id="tel" placeholder="+7 (900) 000-00-00"></div>
+      </div>
+
+      <label class="lbl">Город / округ Пермского края</label>
+      <select class="f" id="city"><option>г. Пермь</option><option>г. Березники</option><option>г. Соликамск</option><option>г. Чайковский</option><option>г. Кунгур</option><option>г. Лысьва</option><option>Другой округ края</option></select>
+
+      <div class="opt-card">
+        <div class="opt-head">
+          <span class="opt-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--pd)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Суть вопроса и документы
+          </span>
+          <span class="opt-badge">Необязательно</span>
+        </div>
+        <div class="opt-tip">Предварительное описание и сканы документов помогут эксперту подготовиться заранее. Если сейчас неудобно — просто оставьте поля пустыми и забронируйте время.</div>
+
+        <label class="lbl" style="margin-top:4px">Подробности ситуации</label>
+        <textarea class="f f-big" id="desc" placeholder="Опишите ваш вопрос, номер требования, суть спора или пожелания к консультации (можно оставить пустым)..."></textarea>
+
+        <label class="lbl" style="margin-top:14px">Файлы / фото документов (до 5 штук)</label>
+        <label class="drop-zone">
+          <b>+ Нажмите, чтобы прикрепить файлы</b>
+          <span>PDF, DOC, JPG, PNG • Загрузятся в защищенную папку</span>
+          <input type="file" id="files" multiple style="display:none" onchange="showFileNames()">
+        </label>
+        <div id="file-list"></div>
+
+        <label class="lbl" style="margin-top:14px">Ссылка на Яндекс.Диск / облако (для больших объемов)</label>
+        <input class="f" id="cloud" style="background:#fff" placeholder="https://yandex.ru...">
+
+        <label class="tgl-row">
+          <input type="checkbox" id="moreDocs">
+          <span>У меня больше материалов — свяжитесь со мной, чтобы подсказать, куда отправить остальные документы</span>
+        </label>
+      </div>
+
+      <label style="display:flex;gap:8px;font-size:12px;color:var(--m);margin:14px 0;align-items:center;cursor:pointer">
+        <input type="checkbox" id="ok" checked style="width:16px;height:16px;accent-color:var(--p)">
+        <span>Согласен на обработку персональных данных (152-ФЗ)</span>
+      </label>
+      <button class="btn" id="sbtn" style="width:100%;padding:14px" onclick="send()">Записаться на консультацию</button>
+    </div>
   </div>
 
   <div class="ok-box" id="okbox">
@@ -300,6 +335,7 @@ input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--p);background:#
     <button class="btn" style="width:100%" onclick="location.reload()">Готово</button>
   </div>
 </div></div>
+
 
 <script>
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz8KoxJKEodaS64pKR8ELDx77J-zXXqMwq5Ygg992I4ST4dn4wDjKfTWssxWv_sgRox/exec';
@@ -580,11 +616,15 @@ function openForm(){
   const fmtFull = meetFmt==='Онлайн' ? 'Онлайн-консультация' : `Очно (${offSel.value})`;
   const specFull = pickedSlot ? `${pickedSlot.spec} — ${pickedSlot.date} в ${pickedSlot.time}` : (pickedFallbackSpec ? `${pickedFallbackSpec} (время уточнит куратор)` : 'Подбор специалиста и времени куратором');
   const topicsTxt = [...sel].length ? [...sel].join(', ') : 'Не указана (по желанию)';
-  chosen.innerHTML = `<div><b>Формат:</b> ${fmtFull}</div><div><b>Запись:</b> ${specFull}</div><div><b>Вопрос:</b> ${topicsTxt}</div>`;
+  chosen.innerHTML = `
+    <div class="sum-row"><i class="sum-dot"></i><div><b>Формат:</b> ${fmtFull}</div></div>
+    <div class="sum-row"><i class="sum-dot"></i><div><b>Запись:</b> ${specFull}</div></div>
+    <div class="sum-row"><i class="sum-dot"></i><div><b>Вопрос:</b> ${topicsTxt}</div></div>`;
   fbox.style.display = 'block';
   okbox.style.display = 'none';
   mod.style.display = 'flex';
 }
+
 
 function compressImage(file){
   return new Promise(res => {
